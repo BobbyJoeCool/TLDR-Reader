@@ -33,11 +33,25 @@ describe("ingestDate", () => {
     expect(archive.read("manifest-2026.json").weeks[0].days.monday).toBe("2026-11-23");
   });
 
-  it("records a holiday when every edition is not published", async () => {
-    const result = await ingestDate("2026-12-25", { fetchIssue: fetchBy({}, { kind: "not-published" }), sleep: noSleep, log: quiet });
+  it("records a past holiday when every edition is not published", async () => {
+    const result = await ingestDate("2026-12-25", { fetchIssue: fetchBy({}, { kind: "not-published" }), sleep: noSleep, log: quiet, today: "2026-12-28" });
     expect(result.status).toBe("no-issue");
+    expect(result.recorded).toBe(true);
     expect(readNoIssueDates().has("2026-12-25")).toBe(true);
     expect(archive.exists("manifest-2026.json")).toBe(false);
+  });
+
+  it("doesn't record today as no-issue, because the newsletters may not be out yet (#15)", async () => {
+    const result = await ingestDate("2026-11-30", { fetchIssue: fetchBy({}, { kind: "not-published" }), sleep: noSleep, log: quiet, today: "2026-11-30" });
+    expect([...readNoIssueDates()]).toEqual([]);
+    expect(result.status).toBe("no-issue");
+    expect(result.recorded).toBe(false);
+  });
+
+  it("records yesterday, the most recent finished day (#15)", async () => {
+    const result = await ingestDate("2026-11-27", { fetchIssue: fetchBy({}, { kind: "not-published" }), sleep: noSleep, log: quiet, today: "2026-11-28" });
+    expect(result.recorded).toBe(true);
+    expect(readNoIssueDates().has("2026-11-27")).toBe(true);
   });
 
   it("doesn't record anything when fetches failed", async () => {

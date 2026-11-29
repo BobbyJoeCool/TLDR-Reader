@@ -131,7 +131,7 @@ Article content is scraped directly from [tldr.tech](https://tldr.tech) using a 
 4. **Manifests** — The day's `manifest.json` (which tabs React renders) and the year-level `manifest-{year}.json` (which dates the calendar highlights) are both updated. Weeks in the year manifest are kept newest first. The app loads every year's manifest since 2026 and merges them, so a week that spans New Year shows as one week.
 5. **Publish** — All new files are committed and pushed to `main` in a single git commit. Azure Static Web Apps picks up the push automatically.
 
-A weekday where every edition is "not published" (a holiday) is recorded in `no-issue-{year}.json` next to the manifests, so backfill doesn't keep re-checking it.
+A past weekday where every edition is "not published" (a holiday) is recorded in `no-issue-{year}.json` next to the manifests, and that record is committed like any other archive change, so backfill doesn't keep re-checking it. Today is never recorded, because the newsletters may just not be out yet; the next run checks it again.
 
 ### Running manually
 
@@ -202,7 +202,7 @@ Exit codes from `ingestToday.ts`:
 | Code | Meaning |
 |---|---|
 | 0 | At least one edition archived and pushed. Any editions that failed to fetch are listed in a `⚠` line. |
-| 1 | Nothing published that day (weekend/holiday), or the git push failed. |
+| 1 | Nothing published that day (weekend/holiday), or the git push failed. A past holiday is added to the no-issue list and pushed before exiting. |
 | 2 | Nothing written because pages couldn't be fetched (network error, HTTP 403/429, etc.). The runner can't reach tldr.tech; it does **not** mean no newsletters were published. |
 
 ---

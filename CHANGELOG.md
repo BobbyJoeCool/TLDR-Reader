@@ -18,7 +18,7 @@ All notable changes to TLDR Reader are documented here.
 ### Added
 
 - **Backfill command** (`npm run backfill`): finds every weekday missing from the archive since 2026-06-10 and fetches it, with one commit for the whole run. Supports `--dry-run`, `--from`/`--to`, `--days N`, explicit dates, and `--recheck`.
-- **No-issue list**: weekdays TLDR didn't publish are recorded in `no-issue-{year}.json` so backfill doesn't re-fetch holidays.
+- **No-issue list**: past weekdays TLDR didn't publish are recorded in `no-issue-{year}.json` and committed, so backfill doesn't re-fetch holidays. Today is never recorded, since its newsletters may not be out yet.
 - **`ARCHIVE_DIR` and `INGEST_PUBLISH` settings** for the ingest scripts: write the archive somewhere else, and skip git when nothing needs publishing.
 - **Test suite**: Vitest unit tests and Playwright E2E tests (`npm test`, `npm run test:e2e`), using saved fixtures instead of the live TLDR site.
 

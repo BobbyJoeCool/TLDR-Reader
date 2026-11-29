@@ -14,6 +14,7 @@ import { writeEdition } from "../archive/writeEdition";
 import { writeDailyManifest } from "../archive/writeDailyManifest";
 import { writeYearManifest } from "../archive/writeYearManifest";
 import { addNoIssueDate, removeNoIssueDate } from "../archive/noIssueList";
+import { todayInChicago } from "../config/archive";
 
 export type IngestStatus =
   /** At least one edition was written; the day is now in the archive. */
@@ -26,6 +27,11 @@ export type IngestStatus =
 export interface IngestResult {
   date: string;
   status: IngestStatus;
+  /**
+   * "no-issue" only: true when the date was added to the no-issue list. False
+   * for today (or later), since the newsletters may just not be out yet.
+   */
+  recorded: boolean;
   written: { name: string; file: string; articles: number }[];
   failed: { name: string; reason: string }[];
 }
@@ -36,6 +42,8 @@ export interface IngestDeps {
   sleep?: (ms: number) => Promise<void>;
   /** Progress output (one line per edition). Defaults to stdout. */
   log?: (line: string) => void;
+  /** Today's date (YYYY-MM-DD). Defaults to today in Central time. */
+  today?: string;
 }
 
 const defaultSleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
@@ -50,7 +58,10 @@ const defaultSleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms))
  * Side effects:
  *   - "written": edition files, the day manifest and the year manifest; the
  *     date is removed from the no-issue list if it was there.
- *   - "no-issue": the date is added to the no-issue list.
+ *   - "no-issue": the date is added to the no-issue list, but only once the
+ *     day is over (before today, Central time). Today can't be recorded: TLDR
+ *     may simply not have published yet, and a recorded date is skipped by
+ *     later backfills.
  *   - "failed": nothing is written.
  */
 export async function ingestDate(date: string, deps: IngestDeps = {}): Promise<IngestResult> {
@@ -87,11 +98,12 @@ export async function ingestDate(date: string, deps: IngestDeps = {}): Promise<I
     writeDailyManifest(date, written.map(({ name, file }) => ({ name, file })));
     writeYearManifest(date);
     removeNoIssueDate(date);
-    return { date, status: "written", written, failed };
+    return { date, status: "written", recorded: false, written, failed };
   }
 
-  if (failed.length > 0) return { date, status: "failed", written, failed };
+  if (failed.length > 0) return { date, status: "failed", recorded: false, written, failed };
 
-  addNoIssueDate(date);
-  return { date, status: "no-issue", written, failed };
+  const dayIsOver = date < (deps.today ?? todayInChicago());
+  if (dayIsOver) addNoIssueDate(date);
+  return { date, status: "no-issue", recorded: dayIsOver, written, failed };
 }

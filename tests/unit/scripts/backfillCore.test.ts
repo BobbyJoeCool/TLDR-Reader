@@ -135,8 +135,8 @@ describe("commitMessage", () => {
 });
 
 describe("runBackfill", () => {
-  const result = (date: string, status: IngestResult["status"]): IngestResult => ({
-    date, status,
+  const result = (date: string, status: IngestResult["status"], recorded = status === "no-issue"): IngestResult => ({
+    date, status, recorded,
     written: status === "written" ? [{ name: "TLDR", file: "tldr.json", articles: 3 }] : [],
     failed: status === "failed" ? [{ name: "TLDR", reason: "HTTP 403" }] : [],
   });
@@ -208,6 +208,15 @@ describe("runBackfill", () => {
     h.deps.ingest = async (d: string) => result(d, "no-issue");
     await runBackfill({ ...base, dates: ["2026-11-26"] }, h.deps);
     expect(h.published).toEqual(["chore: record TLDR no-issue days 2026-11-26"]);
+  });
+
+  it("doesn't record or publish today when its newsletters aren't out yet (#15)", async () => {
+    const h = harness({});
+    h.deps.ingest = async (d: string) => { h.ingested.push(d); return result(d, "no-issue", false); };
+    const report = await runBackfill({ ...base, dates: ["2026-11-27"] }, h.deps);
+    expect(h.published).toEqual([]);
+    expect(report.exitCode).toBe(0);
+    expect(h.lines).toContain("  — 2026-11-27  not published yet (today, not recorded; the next run checks again)");
   });
 
   it("exits 1 when the git publish fails", async () => {

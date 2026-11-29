@@ -200,8 +200,9 @@ export async function runBackfill(opts: BackfillOptions, deps: BackfillDeps = {}
   const ingest = deps.ingest ?? ingestDate;
   const doPublish = deps.publish ?? ((m: string) => realPublish(m));
 
+  const today = deps.today ?? todayInChicago();
   const plan = planBackfill(opts, {
-    today: deps.today ?? todayInChicago(),
+    today,
     archived: deps.archived ?? readArchivedDates(),
     noIssue: deps.noIssue ?? readNoIssueDates(),
   });
@@ -223,7 +224,7 @@ export async function runBackfill(opts: BackfillOptions, deps: BackfillDeps = {}
   for (const [i, date] of plan.dates.entries()) {
     if (i > 0) await sleep(deps.pauseBetweenDates ?? 3000);
     log(`\n${date}`);
-    results.push(await ingest(date, { fetchIssue: deps.fetchIssue, sleep: deps.sleep, log }));
+    results.push(await ingest(date, { fetchIssue: deps.fetchIssue, sleep: deps.sleep, log, today }));
   }
 
   log("\nSummary");
@@ -232,7 +233,8 @@ export async function runBackfill(opts: BackfillOptions, deps: BackfillDeps = {}
       const warn = r.failed.length ? `, ${r.failed.length} failed` : "";
       log(`  ✓ ${r.date}  ${r.written.length} editions${warn}`);
     }
-    if (r.status === "no-issue") log(`  — ${r.date}  no issue (recorded)`);
+    if (r.status === "no-issue" && r.recorded) log(`  — ${r.date}  no issue (recorded)`);
+    if (r.status === "no-issue" && !r.recorded) log(`  — ${r.date}  not published yet (today, not recorded; the next run checks again)`);
     if (r.status === "failed") log(`  ✗ ${r.date}  fetch failed (${r.failed[0].reason})`);
   }
 
@@ -241,9 +243,9 @@ export async function runBackfill(opts: BackfillOptions, deps: BackfillDeps = {}
 
   // Publish whenever something changed on disk: written days or new no-issue entries.
   let publishOutcome: BackfillReport["publish"] = null;
-  const changed = results.some((r) => r.status !== "failed");
-  if (changed) {
-    const message = written.length ? commitMessage(written) : `chore: record TLDR no-issue days ${results.filter((r) => r.status === "no-issue").map((r) => r.date).join(", ")}`;
+  const recorded = results.filter((r) => r.status === "no-issue" && r.recorded).map((r) => r.date);
+  if (written.length || recorded.length) {
+    const message = written.length ? commitMessage(written) : `chore: record TLDR no-issue days ${recorded.join(", ")}`;
     try {
       publishOutcome = doPublish(message);
       if (publishOutcome === "pushed") log("\n✓ Pushed to git (one commit)");
