@@ -1,37 +1,44 @@
-export default function AuthGate({ user, login }) {
-  if (user === undefined) {
+/**
+ * Everything shown instead of the app when there's no active user:
+ * loading, an inactive account, an expired session, or an unreachable server.
+ */
+export default function AuthGate({ status, reason, login, logout }) {
+  if (status === 'loading') {
     return (
-      <div className="auth-loading">
+      <div className="auth-loading" role="status" aria-label="Loading">
         <div className="auth-spinner" />
       </div>
     );
   }
 
-  if (user === null) {
-    return (
-      <div className="auth-screen">
-        <div className="auth-card">
-          <h1 className="auth-title">TLDR Reader</h1>
-          <p className="auth-subtitle">Your personal reading queue</p>
-          <button className="auth-btn" onClick={login}>
-            <MicrosoftIcon />
-            Sign in with Microsoft
-          </button>
-        </div>
-      </div>
-    );
+  let title;
+  let body;
+  let action;
+
+  if (status === 'inactive') {
+    title = reason === 'disabled' ? 'Access turned off' : 'Not invited yet';
+    body = reason === 'disabled'
+      ? 'Your TLDR Reader account has been turned off. Ask Bob if you think that’s a mistake.'
+      : 'Your account isn’t active. Ask Bob for an invite.';
+    action = <button className="auth-btn" onClick={logout}>Sign in with a different email</button>;
+  } else if (status === 'signed-out') {
+    title = 'Signed out';
+    body = 'Your session has ended.';
+    action = <button className="auth-btn" onClick={login}>Sign in</button>;
+  } else {
+    title = 'Can’t reach TLDR Reader';
+    body = 'The server didn’t answer. Check your connection and try again.';
+    action = <button className="auth-btn" onClick={login}>Try again</button>;
   }
 
-  return null;
-}
-
-function MicrosoftIcon() {
   return (
-    <svg width="20" height="20" viewBox="0 0 21 21" fill="none">
-      <rect x="1" y="1" width="9" height="9" fill="#F25022" />
-      <rect x="11" y="1" width="9" height="9" fill="#7FBA00" />
-      <rect x="1" y="11" width="9" height="9" fill="#00A4EF" />
-      <rect x="11" y="11" width="9" height="9" fill="#FFB900" />
-    </svg>
+    <div className="auth-screen">
+      <div className="auth-card">
+        <h1 className="auth-title">TLDR Reader</h1>
+        <h2 className="auth-heading">{title}</h2>
+        <p className="auth-subtitle">{body}</p>
+        {action}
+      </div>
+    </div>
   );
 }
