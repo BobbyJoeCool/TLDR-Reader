@@ -11,13 +11,8 @@
 
 import * as fs from "fs";
 import * as path from "path";
+import { getArchiveRoot } from "../config/archive";
 
-/**
- * Absolute path to the archive root.
- * `__dirname` is `scripts/archive/`, so `../../public/data/archive` resolves
- * to the repository's `public/data/archive/` directory.
- */
-const ARCHIVE_ROOT = path.resolve(__dirname, "../../public/data/archive");
 
 /**
  * Writes the daily manifest for a given date.
@@ -50,7 +45,7 @@ export function writeDailyManifest(
 ): void {
   // Extract the year to locate the correct subdirectory.
   const year = date.slice(0, 4);
-  const manifestPath = path.join(ARCHIVE_ROOT, year, date, "manifest.json");
+  const manifestPath = path.join(getArchiveRoot(), year, date, "manifest.json");
 
   // Write with 2-space indentation and a trailing newline for clean git diffs.
   fs.writeFileSync(
