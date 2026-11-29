@@ -1,0 +1,14 @@
+{
+  "id": "2026-12-22",
+  "date": "2026-12-22",
+  "editions": [
+    {
+      "name": "TLDR",
+      "file": "tldr.json"
+    },
+    {
+      "name": "TLDR AI",
+      "file": "tldr-ai.json"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "2027-01-05",
+  "date": "2027-01-05",
+  "editions": [
+    {
+      "name": "TLDR",
+      "file": "tldr.json"
+    },
+    {
+      "name": "TLDR AI",
+      "file": "tldr-ai.json"
+    }
+  ]
+}

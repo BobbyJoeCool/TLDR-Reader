@@ -1,0 +1,18 @@
+{
+  "name": "TLDR AI",
+  "date": "2027-01-01",
+  "articleCount": 2,
+  "source": "TLDR",
+  "articles": [
+    {
+      "url": "https://example.com/tldr-ai/2027-01-01/1",
+      "title": "TLDR AI story 1 for 2027-01-01",
+      "summary": "Fixture summary 1 for TLDR AI on 2027-01-01."
+    },
+    {
+      "url": "https://example.com/tldr-ai/2027-01-01/2",
+      "title": "TLDR AI story 2 for 2027-01-01",
+      "summary": "Fixture summary 2 for TLDR AI on 2027-01-01."
+    }
+  ]
+}
