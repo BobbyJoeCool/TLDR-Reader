@@ -263,8 +263,8 @@ The server refuses to start with `AUTH_MODE=dev` when `NODE_ENV=production`, so 
 
 ```bash
 docker buildx build --platform linux/amd64 -t tldr-reader:latest --load .
-docker save tldr-reader:latest | ssh <server> docker load
-ssh <server> 'cd ~/apps/tldr-reader && docker compose up -d'
+docker save tldr-reader:latest | ssh voyager docker load
+ssh voyager 'cd ~/apps/tldr-reader && docker compose up -d'
 ```
 
 The server applies database migrations itself on start.
@@ -282,3 +282,22 @@ npm run test:e2e       # Playwright E2E (builds the app and starts the server it
 ```bash
 npm run build
 ```
+
+---
+
+## Server Commands
+
+Everyday operations on the home server (Voyager, `ssh voyager`), run in `~/apps/tldr-reader`:
+
+| Task | Command |
+|---|---|
+| Is it up? | `docker compose ps` |
+| App logs | `docker compose logs --tail 100 app` |
+| Last ingest | `tail -n 20 ingest.log` |
+| Fill every gap (full scan since 2026-06-10) | `docker compose run --rm backfill` |
+| See gaps without fetching | `docker compose run --rm backfill --dry-run` |
+| Fetch specific days | `docker compose run --rm backfill 2026-12-03 2026-12-04` |
+| Re-check a day wrongly marked "no issue" | `docker compose run --rm backfill --recheck 2026-12-24` |
+| List users | `docker compose exec app npm run users -- list` |
+| Invite, disable or re-enable someone | `docker compose exec app npm run users -- invite friend@example.com` (or `disable` / `enable`) |
+| Ship a new version | Build and load the image from a dev machine ([Deploying](#deploying)), then `docker compose up -d` here. Migrations run on start. |
