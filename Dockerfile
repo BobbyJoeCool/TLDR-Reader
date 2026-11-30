@@ -1,6 +1,7 @@
 # TLDR Reader: one image for the web app/API and the ingest jobs.
-# Build for the server (Intel) from an Apple Silicon Mac with:
-#   docker buildx build --platform linux/amd64 -t tldr-reader:latest --load .
+# GitHub Actions builds and publishes it on every push to main
+# (.github/workflows/docker-image.yml). To build by hand on an Apple Silicon Mac:
+#   docker buildx build --platform linux/amd64 -t ghcr.io/bobbyjoecool/tldr-reader:latest --load .
 
 # ── Build stage: compile the React app ─────────────────────────────
 FROM node:24-alpine AS build

@@ -2,6 +2,7 @@
 # No secrets here: they live in .env next to it on the server:
 #   POSTGRES_PASSWORD, CF_ACCESS_TEAM_DOMAIN, CF_ACCESS_AUD, ADMIN_EMAIL, HC_PING_URL
 #
+#   docker compose pull && docker compose up -d   # ship the latest image from GitHub
 #   docker compose up -d                          # app + db
 #   docker compose run --rm backfill --dry-run    # list missing days
 #   docker compose run --rm backfill --days 14    # what the daily cron runs
@@ -10,7 +11,7 @@
 
 services:
   app:
-    image: tldr-reader:latest
+    image: ghcr.io/bobbyjoecool/tldr-reader:latest
     restart: unless-stopped
     networks: [default, web]
     environment:
@@ -30,7 +31,7 @@ services:
 
   # One date (default today). Not started by `up`; run on demand.
   ingest:
-    image: tldr-reader:latest
+    image: ghcr.io/bobbyjoecool/tldr-reader:latest
     profiles: [jobs]
     entrypoint: ["node_modules/.bin/tsx", "scripts/jobs/ingestToday.ts"]
     environment:
@@ -42,7 +43,7 @@ services:
 
   # Find and fill missing weekdays. The daily cron runs it with --days 14.
   backfill:
-    image: tldr-reader:latest
+    image: ghcr.io/bobbyjoecool/tldr-reader:latest
     profiles: [jobs]
     entrypoint: ["node_modules/.bin/tsx", "scripts/jobs/backfill.ts"]
     environment:
