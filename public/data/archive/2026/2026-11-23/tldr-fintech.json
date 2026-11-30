@@ -1,0 +1,63 @@
+{
+  "name": "TLDR Fintech",
+  "date": "2026-11-23",
+  "articleCount": 11,
+  "source": "TLDR",
+  "articles": [
+    {
+      "url": "https://www.wsj.com/finance/corporate-card-startup-ramp-raising-funds-at-70-billion-valuation-631b071a?st=DJMaQc&amp;reflink=desktopwebshare_permalink?utm_source=tldrfintech",
+      "title": "Ramp in talks to raise $1B+ at more than $70B valuation",
+      "summary": "Ramp is in early discussions to raise at least $1 billion at a valuation above $70 billion, which would be its third funding round in a year and more than double its valuation over that period. The rapid fundraising reflects continued investor demand for Ramp as it expands beyond corporate cards into AI-powered expense management and broader financial software."
+    },
+    {
+      "url": "https://www.cnbc.com/2026/11/19/intuit-mailchimp-sale-bending-spoons.html?utm_source=tldrfintech",
+      "title": "Intuit sells Mailchimp to Bending Spoons for $3.68B",
+      "summary": "Intuit agreed to sell Mailchimp to Bending Spoons for $3.68 billion, less than one-third of the $12 billion it paid for the email-marketing company in 2021. The sale marks a major retreat from Intuit's push beyond tax and accounting software, as Mailchimp revenue declined 1% and became a drag on growth, while Bending Spoons continues its strategy of acquiring former high-growth software assets at sharply reduced valuations."
+    },
+    {
+      "url": "https://www.reuters.com/legal/transactional/bill-holdings-be-taken-private-by-tpg-6-billion-equity-value-2026-11-19/?utm_source=tldrfintech",
+      "title": "TPG to take BILL private in $6B deal with Corpay",
+      "summary": "TPG and Corpay agreed to acquire BILL Holdings for about $6 billion in cash, offering $63.25 per share, a 31% premium to BILL's 60-day volume-weighted average price before takeover reports emerged. Corpay will invest $1.1 billion for roughly one-third of BILL and retain an option to buy the rest in 2030, while the deal follows activist pressure, workforce cuts, and intensifying competition in SMB financial software."
+    },
+    {
+      "url": "https://www.bloomberg.com/news/articles/2026-11-17/bilt-seeks-18-billion-valuation-as-it-pushes-past-rent-rewards?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5NTQxNTA5MCwiZXhwIjoxNzk2MDE5ODkwLCJhcnRpY2xlSWQiOiJUT0xLQ0ZLSkg2VjYwMCIsImJjb25uZWN0SWQiOiI0NUZGMzc2RThENDg0NzYxQTkwQ0JEMzc4OTMzQjg2RiJ9._Fz8qvUT0eRlY064KcMpJjlAuCpkrMY1u7-WfHyxhhQ?utm_source=tldrfintech",
+      "title": "Bilt seeks $18B valuation as it expands beyond rent rewards",
+      "summary": "Bilt is seeking to raise $500 million at an $18 billion valuation, up more than 60% from the $10.8 billion valuation it reached last year. The company is using the new capital to expand beyond rent rewards and build a broader neighborhood-based rewards platform."
+    },
+    {
+      "url": "https://techcrunch.com/2026/11/18/more-banks-says-customers-using-ai-agents-are-on-their-own-even-if-they-get-hacked/?utm_source=tldrfintech",
+      "title": "More banks say customers using AI agents are on their own — even if they get hacked",
+      "summary": "Citi's updated agreement treats actions by an AI agent granted account access as authorized, including actions that exceed the customer's instructions. It extends that treatment to credentials subsequently leaked by the agent, subject to applicable law. Citi exempts tools it supplies itself, creating a meaningful difference in the risks customers accept when choosing an independent financial assistant."
+    },
+    {
+      "url": "https://stripe.com/blog/give-your-agents-controlled-access-to-analyze-your-data-and-move-funds?utm_source=tldrfintech",
+      "title": "Give your agents controlled access to analyze your data and move funds",
+      "summary": "Stripe Treasury's public preview lets AI assistants pay vendors, convert currencies, and top up accounts ahead of bills or payroll. Agents connected through a user's Stripe account need confirmation for every action that moves money, while agents with their own API keys can work in the background under custom approval rules. A business could let an agent make ACH transfers under $50 automatically and route larger transfers to a designated approver."
+    },
+    {
+      "url": "https://ffnews.com/news/chargebee-launches-arc-a-new-agentic-finance-platform-a2147603?utm_source=tldrfintech",
+      "title": "Chargebee unveils Arc: An agentic AI platform to automate enterprise finance workflows",
+      "summary": "The billing software provider is giving accounting teams a way to turn signed contracts into proposed billing setups, draft collections replies, and track how contract amendments affect recognized revenue. Teams approve proposed actions before they take effect, and citations let reviewers trace each generated value back to its source."
+    },
+    {
+      "url": "https://www.anthropic.com/news/ipo-close?utm_source=tldrfintech",
+      "title": "Anthropic closes $119.5B IPO and private placement",
+      "summary": "Anthropic closed its IPO at $83 per share, raising about $93.5 billion in gross proceeds and roughly $91.6 billion for the company, with shares beginning to trade on Nasdaq under the ticker ANT. Alongside the offering, AMD, Broadcom, Google, Micron, Microsoft, Nvidia, and TSMC invested another $26 billion in a concurrent private placement, bringing total gross proceeds across both transactions to approximately $119.5 billion."
+    },
+    {
+      "url": "https://www.bloomberg.com/news/articles/2026-11-18/ex-junior-bankers-ai-startup-rogo-leaps-to-3-75-billion-valuation?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5NTQxNTExMSwiZXhwIjoxNzk2MDE5OTExLCJhcnRpY2xlSWQiOiJUT05ORUVLSkg2VjQwMCIsImJjb25uZWN0SWQiOiI0NUZGMzc2RThENDg0NzYxQTkwQ0JEMzc4OTMzQjg2RiJ9.M7dk_S3ICfV3rHXVRQa8puC4vzvlrkAIBeq9B9smXLw?utm_source=tldrfintech",
+      "title": "Rogo raises $350M at $3.75B valuation to automate finance grunt work",
+      "summary": "Rogo Technologies is close to raising about $350 million in a round led by Bessemer Venture Partners and General Catalyst, valuing the AI startup at $3.75 billion, up from $2 billion in April. Founded by former Lazard and JPMorgan junior bankers, Rogo is building AI tools to automate repetitive work across investment banking and other finance workflows."
+    },
+    {
+      "url": "https://www.reuters.com/legal/transactional/gtcr-considering-possible-50-billion-global-payments-buyout-bloomberg-news-2026-11-20/?utm_source=tldrfintech",
+      "title": "GTCR explores potential takeover of payments firm Global Payments",
+      "summary": "GTCR already owns 16.35% of Global Payments from its Worldpay sale and is working with other private equity firms to finance a potential takeover."
+    },
+    {
+      "url": "https://www.dawn.com/news/2044722?utm_source=tldrfintech",
+      "title": "Leaked Deutsche Bank files show $582M in flagged Epstein payments",
+      "summary": "Two whistleblowers copied 15M internal Deutsche Bank files and gave them to journalists, and more than 200 reporters published on Tuesday."
+    }
+  ]
+}

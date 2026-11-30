@@ -1,0 +1,88 @@
+{
+  "name": "TLDR IT",
+  "date": "2026-11-24",
+  "articleCount": 16,
+  "source": "TLDR",
+  "articles": [
+    {
+      "url": "https://www.globalbankingandfinance.com/analysis-europes-cloud-sovereignty-push-gains-ground-us/?utm_source=tldrit",
+      "title": "Europe Pushes for Cloud Sovereignty Amid US Dominance",
+      "summary": "European governments and regulated industries are increasingly incorporating digital sovereignty requirements into cloud procurement contracts to reduce dependence on US technology providers. Although high-profile contracts have been awarded to European and hybrid providers, overall migration remains slow due to strong incumbent lock-in and high migration friction."
+    },
+    {
+      "url": "https://www.networkworld.com/article/4252114/jensen-huang-returns-as-ceo-of-nvidia.html?utm_source=tldrit",
+      "title": "Jensen Huang returns as CEO of Nvidia",
+      "summary": "Nvidia's board has reinstated Jensen Huang as CEO less than two weeks after his resignation following consultations with senior US government officials. The board determined that his reinstatement does not pose a national security risk. Huang's return reduces immediate leadership uncertainty at a critical point in the global AI infrastructure buildout."
+    },
+    {
+      "url": "https://therecord.media/crowdstrike-zscaler?&amp;utm_source=tldrit",
+      "title": "CrowdStrike to purchase Zscaler for $43.9 billion",
+      "summary": "CrowdStrike has announced an all-stock acquisition of Zscaler, bringing endpoint protection, zero-trust networking, cloud security, and threat intelligence under one platform. Zscaler CEO Jay Chaudhry will continue leading the business and join CrowdStrike's board. The deal represents a major step toward security platform consolidation and could reshape enterprise security purchasing decisions."
+    },
+    {
+      "url": "https://www.theregister.com/saas/2026/11/23/microsoft-mega-outage-report-reveals-testing-gaps-and-emails-that-never-arrived/5311656?utm_source=chatgpt.com",
+      "title": "Microsoft mega outage: Report reveals testing gaps and emails that never arrived",
+      "summary": "Microsoft's final incident report reveals how a Windows defect went undetected for months before overwhelming Microsoft 365 gateway servers. At its peak, more than 80% of North American gateway servers were unresponsive. Microsoft identified gaps in load testing, failover procedures, and infrastructure capacity, and plans to improve service isolation and recovery mechanisms."
+    },
+    {
+      "url": "https://www.cio.com/article/4250943/ai-is-changing-the-build-versus-buy-equation-are-cios-ready.html?utm_source=tldrit",
+      "title": "AI is changing the build-versus-buy equation. Are CIOs ready?",
+      "summary": "AI-powered development tools and vibe coding reduce software creation costs but do not eliminate ongoing security, maintenance, and integration expenses. CIOs should selectively reconsider building specialized, non-critical SaaS applications rather than replacing core enterprise platforms, especially as AI tools can introduce security risks without necessarily improving development productivity."
+    },
+    {
+      "url": "https://www.computerworld.com/article/4252153/should-apple-really-move-fast-and-break-things.html?utm_source=tldrit",
+      "title": "Should Apple really move fast and break things?",
+      "summary": "As Apple faces pressure to accelerate its AI development, its deliberate engineering culture could be a competitive advantage. Introducing unreliable AI capabilities at the operating system level carries greater consequences than standalone chatbot errors, making reliability, privacy, and customer trust particularly important."
+    },
+    {
+      "url": "https://www.infoworld.com/article/4251532/how-ai-impacted-the-release-of-postgres-19.html?utm_source=tldrit",
+      "title": "How AI impacted the release of Postgres 19",
+      "summary": "AI-assisted testing uncovered numerous defects during PostgreSQL 19 development, contributing to its delayed release. The experience highlights an emerging engineering challenge: while AI accelerates development and bug discovery, human validation, architectural decisions, and quality assurance remain critical bottlenecks."
+    },
+    {
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/systems-manager-multicloud-automation/?utm_source=tldrit",
+      "title": "AWS Systems Manager Automation now automates operational tasks in Azure and Google Cloud",
+      "summary": "AWS has expanded Systems Manager Automation to support multicloud environments. IT teams can centrally automate configuration remediation, resource cleanup, agent deployment, and infrastructure changes without maintaining separate automation workflows across cloud providers."
+    },
+    {
+      "url": "https://aws.amazon.com/cloudwatch/omni/?utm_source=tldrit",
+      "title": "CloudWatch Omni",
+      "summary": "Amazon has launched CloudWatch Omni, an AI-powered observability solution built on open standards and delivered outside the AWS Console. The platform unifies the monitoring and evaluation of AI agents, applications, and infrastructure across multi-account environments. Designed for development workflows, it integrates directly into IDEs and provides features like auto-discovered topology, natural-language querying, and continuous trace evaluations."
+    },
+    {
+      "url": "https://www.prnewswire.com/news-releases/workday-completes-acquisition-of-c1ai-302947290.html?utm_source=tldrit",
+      "title": "Workday Completes Acquisition of C1.ai",
+      "summary": "Workday has completed its acquisition of C1.ai, formerly ConductorOne, expanding into identity governance. Combining employee lifecycle data with access management capabilities will help organizations automate provisioning, permission management, and security enforcement for employees and AI agents."
+    },
+    {
+      "url": "https://slack.com/intl/en-sg/resources/why-use-slack/tokenless-ai-slackbot?utm_source=tldrit",
+      "title": "Tokenless AI: Slackbot Powered by Claude",
+      "summary": "Slack has introduced Slackbot powered by Claude, offering flat-rate pricing per person on Enterprise+ plans to eliminate per-token usage costs for everyday AI tasks. The company argues that tokenless pricing helps organizations avoid unpredictable AI bills and lets employees use AI freely without rationing adoption. Early users report significant reductions in overage charges and improved workflow efficiency by routing routine queries through Slackbot."
+    },
+    {
+      "url": "https://www.darkreading.com/identity-access-management-security/ai-agents-bring-enterprises-new-access-control-challenges?utm_source=tldrit",
+      "title": "How Security Vendors Are Tackling Access-Control Challenges for AI Agents",
+      "summary": "Security vendors are introducing a range of access-control, monitoring, and testing tools to address the unique challenges posed by autonomous enterprise AI agents. Companies such as CrowdStrike, Okta, and Cisco are deploying new capabilities to prevent agents from executing unauthorized actions or falling victim to confused-deputy scenarios. At the same time, industry groups like the Blueprint Alliance are attempting to coordinate standards across vendors for securing agent identities and tasks."
+    },
+    {
+      "url": "https://www.theregister.com/ai-and-ml/2026/11/23/amazon-scoops-up-ai-accelerator-tech-to-keep-chips-busy-at-all-times/5311754?utm_source=tldrit",
+      "title": "Amazon scoops up AI accelerator tech to keep chips busy at all times",
+      "summary": "Amazon is acquiring Decart's AI optimization technology and engineering talent to improve hardware utilization across Nvidia GPUs, Google TPUs, and AWS Trainium chips, targeting faster inference, higher throughput, and lower AI computing costs."
+    },
+    {
+      "url": "https://www.theregister.com/saas/2026/11/23/new-outlooks-attachment-issues-sent-users-into-the-arms-of-its-predecessor/5311576?utm_source=tldrit",
+      "title": "New Outlook's attachment issues sent users into the arms of its predecessor",
+      "summary": "Microsoft recommends switching to classic Outlook or its web client after a software update broke attachment handling."
+    },
+    {
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-codedeploy-suspend-asg-processes/?utm_source=tldrit",
+      "title": "AWS CodeDeploy now supports suspending Amazon EC2 Auto Scaling processes",
+      "summary": "AWS introduces controls to temporarily suspend Auto Scaling activities during application deployments, preventing instances from being replaced mid-update."
+    },
+    {
+      "url": "https://www.theregister.com/security/2026/11/23/critical-cisco-remote-code-execution-bug-under-attack/5311722?utm_source=tldrit",
+      "title": "Critical Cisco remote code execution bug under attack",
+      "summary": "CISA has added a critical Cisco Expressway vulnerability affecting clustered deployments to its Known Exploited Vulnerabilities catalog."
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "name": "TLDR Founders",
+  "date": "2026-11-24",
+  "articleCount": 13,
+  "source": "TLDR",
+  "articles": [
+    {
+      "url": "https://druriley.com/is-saas-dead-the-8-business-model-waves-behind-the-debate/?utm_source=tldrfounders",
+      "title": "Is SaaS Dead? The 8 Business Model Waves Behind the Debate",
+      "summary": "One way to compete with a leader is to pick a problem people already pay to solve and ride a new wave that the leader would lose money copying. This is called counter-positioning. This post looks at the eight waves of counter-positioning that have appeared since 1994. It covers how monetized open source helped Red Hat become the first open-source company to reach $1 billion in yearly revenue, how Amazon's hourly rentals cut into Sun Microsystems' server sales, and much more."
+    },
+    {
+      "url": "https://www.a16z.news/p/welcome-to-the-b2a-economy-how-agents?utm_source=tldrfounders",
+      "title": "How to Win Bots and Influence Purchases",
+      "summary": "Shoppers are starting to let AI agents pick products and software for them. a16z and The Prompting Company report over 11,000 controlled agent tests to see how they choose. Stores with better return terms won 86% of equal-price comparisons in those tests. Agents also finished guest checkout forms most of the time, while every checkout requiring a new account stopped early. Mandatory signups stopped those agents, so keep guest checkout open and make return terms easy to compare."
+    },
+    {
+      "url": "https://www.marketingideas.com/p/dogfoodmaxxing?utm_source=tldrfounders",
+      "title": "Dogfoodmaxxing",
+      "summary": "The best content shows how companies use their products themselves. This is probably the most convincing way to market a product. Show people how a team can use a product for a real job, and customers will see what they could do with it as well. If your team can't use your own product, use it for a dream customer and send them the result."
+    },
+    {
+      "url": "https://newsletter.stackedgtm.ai/p/this-is-the-most-important-aeo-agent-you-need-to-be-running-right-now?utm_source=tldrfounders",
+      "title": "This is the most important AEO agent you need to be running right now",
+      "summary": "AI search engines already cite outside websites when answering buying questions, giving outreach teams specific pages to approach. A marketing agency linked an AI agent to a spreadsheet and team inbox to find cited pages and contact their editors. The agency reports sending 206 emails and landing 28 live mentions in its initial client test, while tracked AI citations also climbed. Start with a small batch of pages and review every draft before enabling autonomous sending, since a human should still handle any payment or commercial terms."
+    },
+    {
+      "url": "https://danni763618.typeform.com/to/H1tYViME?utm_source=tldrfounders",
+      "title": "Become a founding member of TLDR's AI community (2 minute form)",
+      "summary": "TLDR is launching a curated community for AI builders to discuss major news and launches. The best links and comments will be featured in TLDR AI. Apply here to join."
+    },
+    {
+      "url": "https://claude.com/resources/articles/introducing-claude-ship?utm_source=tldrfounders",
+      "title": "Introducing Claude Ship",
+      "summary": "Claude Ship can review PRs, fix them, and decide what's ready to merge based on team policies. Teams stay in control of where it runs and which changes need a person, so they can ship code as fast as they write it. Claude Ship is now available on Claude Team and Enterprise plans for repositories on GitHub. Developers can try it with the new /ship command in Claude Code."
+    },
+    {
+      "url": "https://changelog.shopify.com/posts/manage-whether-ai-agents-can-buy-your-products-for-shoppers-through-chatgpt?utm_source=tldrfounders",
+      "title": "Manage agentic checkout for ChatGPT (Tool)",
+      "summary": "Shopify renamed direct checkout to agentic checkout across its AI channels and enabled it for ChatGPT, letting AI agents buy products for shoppers through a store's existing checkout. Orders land in Shopify admin as usual, checkout is on by default for eligible stores, and stores can opt out per channel in their Agentic Storefronts settings."
+    },
+    {
+      "url": "https://jan.miksovsky.com/posts/2026/11-23-observing-users.html?utm_source=tldrfounders",
+      "title": "Watching users is how you make products better",
+      "summary": "Few companies watch real people use their products anymore. Several people getting stuck in the same place marks a real problem, so repeat the sessions after a fix. Go where each person normally uses the product and let them use their own device. Give them a short script of basic tasks and ask them to think out loud while you say as little as possible."
+    },
+    {
+      "url": "https://newsletter.posthog.com/p/user-interviews?utm_source=tldrfounders",
+      "title": "Stop asking users what they want",
+      "summary": "Users will only tell you what they think they want. They don't know what they actually need because they haven't spent as much time thinking about it. Product engineers need to spend more time talking to users to understand their real problems so they can solve them. Ask questions that get real, useful intel on what to build."
+    },
+    {
+      "url": "https://www.growth-memo.com/p/denominaitor?utm_source=tldrfounders",
+      "title": "DenominAItor",
+      "summary": "Brands increasingly point to rising AI search citations as proof that their visibility work is paying off."
+    },
+    {
+      "url": "https://jamiewatters.work/journey/old-dog-new-tricks-part-2?utm_source=tldrfounders",
+      "title": "Starting a firm at 58: zero sales calls from 62 LinkedIn requests",
+      "summary": "An ex-banker reports no sales calls from 62 LinkedIn requests and now asks prospects about their last supplier review in exchange for findings."
+    },
+    {
+      "url": "https://readonpaper.substack.com/p/would-you-rather-one-5m-firm-or-five?utm_source=tldrfounders",
+      "title": "Would You Rather: One $5M Firm or Five $1M Firms?",
+      "summary": "Buying several small firms can roughly halve a roll-up's payback period in a worked example, since smaller deals trade at lower multiples."
+    },
+    {
+      "url": "https://www.saastr.com/how-saastr-uses-muse-for-gtm-5-jobs-we-didnt-want-to-build-into-our-own-agents/?utm_source=tldrfounders",
+      "title": "How SaaStr Uses Muse for GTM: 5 Jobs We Didn't Want to Build Into Our Own Agents",
+      "summary": "SaaStr uses Muse to handle five specific tasks its main GTM agent, 10K, can't perform, including competitor research, AEO audit, sponsor renewal rate analysis, daily competitor sponsor page checks, and creating sponsor clip campaigns."
+    }
+  ]
+}

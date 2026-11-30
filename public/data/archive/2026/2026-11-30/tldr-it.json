@@ -1,0 +1,58 @@
+{
+  "name": "TLDR IT",
+  "date": "2026-11-30",
+  "articleCount": 10,
+  "source": "TLDR",
+  "articles": [
+    {
+      "url": "https://www.theregister.com/networks/2026/11/27/ai-boom-leaves-network-operators-waiting-up-to-18-months-for-kit/5312366?utm_source=tldrit",
+      "title": "AI demand stretches network equipment waits to 18 months",
+      "summary": "Network operator RETN says AI infrastructure demand has pushed optical equipment delivery times to as long as 18 months. Prices have risen around 50% this year as telecom operators compete with data centres for components."
+    },
+    {
+      "url": "https://www.theregister.com/security/2026/11/27/british-social-security-system-techies-yank-services-offline-following-cyber-incident/5312522?utm_source=tldrit",
+      "title": "UK social security services taken offline after cyber incident",
+      "summary": "A cyber incident prompted IT teams to take services supporting Britain's social security system offline. Pensioners have been assured that payments will continue as normal despite the disruption."
+    },
+    {
+      "url": "https://www.theregister.com/ai-and-ml/2026/11/27/europes-ai-sovereignty-push-lots-of-cloud-not-much-silver-lining/5312120?utm_source=tldrit",
+      "title": "Europe's AI sovereignty push faces hard limits",
+      "summary": "Europe's data center investment is growing, but its reliance on foreign chips and AI models complicates efforts to achieve technological independence. Building local infrastructure alone cannot deliver a fully sovereign technology stack."
+    },
+    {
+      "url": "https://www.techradar.com/pro/hpe-and-dell-both-claim-theyre-a-different-company-as-the-next-phase-of-ai-nears-but-what-will-that-actually-mean-going-forward?utm_source=tldrit",
+      "title": "What HPE and Dell's AI growth numbers actually reveal",
+      "summary": "Both vendors say AI has transformed their businesses, but their results also reflect higher prices and richer server configurations. This analysis separates AI server demand from broader infrastructure revenue, examining how memory inflation can drive sales growth even when unit shipments fall."
+    },
+    {
+      "url": "https://developers.cloudflare.com/changelog/post/2026-11-25-search-for-agents/?utm_source=tldrit",
+      "title": "Cloudflare makes websites searchable by AI agents",
+      "summary": "Cloudflare's Search for Agents indexes a website and exposes a search endpoint through a dashboard toggle. Agents can discover it automatically and retrieve relevant content as Markdown using keyword or natural-language queries. The feature is available across all plans, subject to usage pricing and limits."
+    },
+    {
+      "url": "https://www.elastic.co/blog/whats-new-elastic-9-6-0?utm_source=tldrit",
+      "title": "Elastic previews automated alert investigations and S3 queries",
+      "summary": "Elastic 9.6 introduces AlertZero in technical preview, with agents for triage, hunting, detection, and forensics that teams can configure and review. The release also adds direct querying of S3 data through ES|QL Data Federation, with capabilities arriving serverless ahead of hosted and self-managed deployments expected in early December."
+    },
+    {
+      "url": "https://www.theregister.com/public-sector/2026/11/27/bill-for-birminghams-oracle-debacle-reaches-128m/5312563?utm_source=tldrit",
+      "title": "Birmingham's Oracle migration bill reaches £128 million",
+      "summary": "Birmingham City Council's troubled replacement of SAP with Oracle now carries a £128.1 million bill, more than six times the original estimate. The project contributed to the council's financial collapse, with costs spanning the original implementation and subsequent reimplementation."
+    },
+    {
+      "url": "https://assets.theregister.com/2026/11/27/20263/?utm_source=tldrit",
+      "title": "The IT team that ordered emergency vodka to rescue flooded PCs",
+      "summary": "In this reader-submitted IT support story, a flooded computer room knocked a radio broadcaster's aging Windows 95 machines offline. Technicians dismantled and cleaned the PCs, turning to vodka when their isopropanol ran low, and recovered the equipment with only a handful of component losses."
+    },
+    {
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-neptune-graph-sessions-generally-available/?utm_source=tldrit",
+      "title": "Amazon Neptune adds graphs that scale to zero",
+      "summary": "Neptune Graph Sessions automatically stops compute when idle and resumes when needed while retaining graph data between sessions."
+    },
+    {
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-cloudwatch-opentelemetry-enrichment/?utm_source=tldrit",
+      "title": "CloudWatch adds free basic OpenTelemetry enrichment",
+      "summary": "CloudWatch can now enrich AWS service metrics with basic resource context for PromQL queries at no additional cost, while resource-tag enrichment remains paid."
+    }
+  ]
+}

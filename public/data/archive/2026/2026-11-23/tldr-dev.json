@@ -1,0 +1,83 @@
+{
+  "name": "TLDR Dev",
+  "date": "2026-11-23",
+  "articleCount": 15,
+  "source": "TLDR",
+  "articles": [
+    {
+      "url": "https://danholloran.me/posts/streaming-llm-responses-tokens-arrive-faster-than-you-should-render-them?utm_source=tldrdev",
+      "title": "Streaming LLM Responses Without Rendering Every Token",
+      "summary": "Give your streaming relay explicit completion and error events, and abort upstream generation when the client disconnects. Buffer incoming tokens and render at most once per animation frame so the browser can keep up."
+    },
+    {
+      "url": "https://aleahim.com/blog/swiftui-has-no-list/?utm_source=tldrdev",
+      "title": "SwiftUI Doesn't Have a List. It Wraps Someone Else's",
+      "summary": "Runtime inspection found that SwiftUI's List wraps NSOutlineView on macOS and UICollectionView on iPhone and iPad. SwiftUI still computes its own diffs and hosts each row in a SwiftUI view, so using the same underlying container leaves room for different update costs."
+    },
+    {
+      "url": "https://newsletter.chainofthought.show/p/the-state-of-agent-memory-how-it?utm_source=tldrdev",
+      "title": "Your AI Agent Remembers Everything. That's the Problem",
+      "summary": "Persistent memory can feed stale facts back to an agent after circumstances change. This piece covers background passes that review and rewrite stored memories and asks how systems should handle corrections, forgetting, and portability."
+    },
+    {
+      "url": "https://x.com/alexandr_wang/status/2124636606959345776?utm_source=tldrdev",
+      "title": "Superintelligence Is Arriving",
+      "summary": "A reported AI-assisted proof of the Riemann hypothesis is a sign that superintelligence is approaching. The industry should build AI that expands human agency and keeps people in control."
+    },
+    {
+      "url": "https://danielsada.tech/blog/assume-people-are-not-interested-in-your-blog-post/?utm_source=tldrdev",
+      "title": "Assume People Are Not Interested in Your Blog Post",
+      "summary": "Open by telling readers who needs to pay attention so everyone else can move on. In Slack or Teams, put the essentials in the first three to five lines and leave the details in the thread."
+    },
+    {
+      "url": "https://thinkingmachines.ai/news/inkling-2-mini/?utm_source=tldrdev",
+      "title": "Introducing Inkling 2 Mini",
+      "summary": "Thinking Machines Lab released an open-weight model that runs its middle layers three times per token and uses about 20 GB of memory. The lab reports a 48.2% score on DeepSWE v1.1, with evaluation setups varying across models."
+    },
+    {
+      "url": "https://github.com/croffasia/itsaplan?utm_source=tldrdev",
+      "title": "It's a Plan (GitHub Repo)",
+      "summary": "It's a Plan is a self-hosted issue tracker where teams can assign work to AI agents alongside human teammates. Agents have their own roles and permissions, and an assignment, mention, or schedule can start a run."
+    },
+    {
+      "url": "https://danni763618.typeform.com/to/H1tYViME?utm_source=tldrdevfs",
+      "title": "Become a founding member of TLDR's AI community (2 minute form)",
+      "summary": "TLDR is launching a curated community for AI builders to discuss major news and launches. The best links and comments will be featured in TLDR AI. Apply here to join."
+    },
+    {
+      "url": "https://kamathhrishi.substack.com/p/i-analyzed-the-ai-stack-used-by-40000?utm_source=tldrdev",
+      "title": "I Analyzed the AI Stack Used by 40,000+ Companies",
+      "summary": "An analysis of vendor disclosures found that 44.8% of companies naming an AI model provider listed at least two. Anthropic and OpenAI led the counts, while routers grew fastest over the month studied, driven mainly by OpenRouter."
+    },
+    {
+      "url": "https://openai.com/index/perplexity-and-intelligence/?utm_source=tldrdev",
+      "title": "Perplexity and Intelligence",
+      "summary": "OpenAI reports that log perplexity on its held-out dataset fell from about 0.99 for GPT-3.5 to 0.91 for GPT-4. It proposes using perplexity alongside other measures to set shared safety thresholds, while acknowledging that different evaluation datasets make cross-lab comparisons difficult."
+    },
+    {
+      "url": "https://dennisforbes.ca/blog/2026/11/reading_a_chess_board_from_a_picture/?utm_source=tldrdev",
+      "title": "Teaching a Web Page to Read a Chess Board",
+      "summary": "This browser demo reconstructs a chess position from a screenshot in about a quarter of a second using a 131 KB model and plain JavaScript. Inference stays on the device. The system is designed for flat screenshots and diagrams."
+    },
+    {
+      "url": "https://frn.sh/postgres-io/?utm_source=tldrdev",
+      "title": "A Short History of Read Streams in Postgres",
+      "summary": "Postgres read streams combine adjacent disk pages into a single read, but a page already in shared buffers can split the range into two requests."
+    },
+    {
+      "url": "https://revyl.com/blog/pattern-engineering/?utm_source=tldrdev",
+      "title": "Pattern Engineering",
+      "summary": "Engineering teams can make coding agents more reliable by turning recurring workflows into reusable patterns and giving agents ways to verify their work."
+    },
+    {
+      "url": "https://nango.dev/blog/lessons-from-operating-api-auth-for-900-apis/?utm_source=tldrdev",
+      "title": "What We Learned Operating Auth for 1,000+ APIs",
+      "summary": "After a bug discarded newly rotated OAuth refresh tokens and forced users to reconnect, Nango began saving replacement tokens immediately and allowing only one refresh at a time per connection."
+    },
+    {
+      "url": "https://www.gpupartner.com/blog/beginners-guide-local-ai-inkling-qwen-unsloth?utm_source=tldrdev",
+      "title": "A Beginner's Guide to Local AI with Inkling, Qwen, and Unsloth",
+      "summary": "Set up Unsloth Desktop on Windows, pick a quantized Inkling or Qwen model that leaves enough GPU memory for your context window, and share it over your home network."
+    }
+  ]
+}

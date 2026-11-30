@@ -1,0 +1,73 @@
+{
+  "name": "TLDR Dev",
+  "date": "2026-11-24",
+  "articleCount": 13,
+  "source": "TLDR",
+  "articles": [
+    {
+      "url": "https://jonmagic.com/posts/trying-over-and-over-to-build-a-continuous-software-machine?utm_source=tldrdev",
+      "title": "Building a Continuous Software Engine the Hard Way",
+      "summary": "After an overnight coding agent kept getting stuck, its orchestrator was rebuilt to manage state, retries, and independent review in code. The new engine landed 137 verified commits across three repositories in roughly 24 hours, including benchmarks and diagnostic writeups, and still hit a scheduler deadlock."
+    },
+    {
+      "url": "https://openai.com/index/introducing-shirudo/?utm_source=tldrdev",
+      "title": "OpenAI and Cisco Introduce Shirudo",
+      "summary": "Shirudo is an open-source runtime that lets operators deploy temporary eBPF protections on Linux while they roll out permanent patches. Teams can observe a shield's effect on live workloads before enabling it, and apply approved protections without restarting the service."
+    },
+    {
+      "url": "https://lethain.com/small-changes/?utm_source=tldrdev",
+      "title": "Speeding Up Code Review with small-change",
+      "summary": "Imprint uses a CI check to identify pull requests eligible for a lighter review process. The check considers the size of the diff, the author's history in the affected services, and whether automated review flagged any high-priority issues."
+    },
+    {
+      "url": "https://shannadige.com/blog/performance-is-design/?utm_source=tldrdev",
+      "title": "Fast Is a Design Decision",
+      "summary": "Decisions about rendering, caching, and what loads first shape how fast a site feels. On one throttled mobile test, prioritizing a small prerendered version of the homepage's lead card cut Largest Contentful Paint from about 2.5 seconds to 1.3 seconds."
+    },
+    {
+      "url": "https://nuxt.com/blog/v4-7?utm_source=tldrdev",
+      "title": "Nuxt 4.7",
+      "summary": "Nuxt 4.7 lets you opt into experimental Nitro v3 on an existing Nuxt 4 app ahead of the Nuxt 5 upgrade. It also adds schema validation for runtime config, shows type and lint diagnostics in the dev overlay, and previews WebMCP support for exposing app actions to browser agents."
+    },
+    {
+      "url": "https://claude.com/resources/articles/introducing-claude-ship?utm_source=tldrdev",
+      "title": "Introducing Claude Ship",
+      "summary": "Claude Ship brings pull request review, fixes, and policy-based approvals to GitHub repositories on Claude Team and Enterprise. The new /ship command can open a PR and work through feedback and failing checks while repository rules govern what can merge."
+    },
+    {
+      "url": "https://danni763618.typeform.com/to/H1tYViME?utm_source=tldrdev",
+      "title": "Become a founding member of TLDR's AI community (2 minute form)",
+      "summary": "TLDR is launching a curated community for AI builders to discuss major news and launches. The best links and comments will be featured in TLDR AI. Apply here to join."
+    },
+    {
+      "url": "https://z.ai/blog/glm-5.4?utm_source=tldrdev",
+      "title": "GLM-5.4: Toward Generalized Coding with Our First Loop Transformer",
+      "summary": "Z.ai's GLM-5.4 runs the same block of 28 layers twice, giving its 750-billion-parameter model more compute per token without adding parameters for the second pass. Z.ai shows demos in CAD and video generation and reports that the model can still spend too long reasoning."
+    },
+    {
+      "url": "https://tomassetti.me/legacy-modernization-llms-large-translation-consistency?utm_source=tldrdev",
+      "title": "Legacy Modernization with LLMs: Is a Large Translation Consistent with Itself?",
+      "summary": "An experiment used 49 Claude Code sessions to translate 600,000 lines of IBM i source into more than a million lines of Java. Deterministic generators produced the most uniform code, while independently translated programs drifted in style and duplicated helpers, with 20 implementations of a single date conversion helper."
+    },
+    {
+      "url": "https://github.com/zed-industries/gpui?utm_source=tldrdev",
+      "title": "GPUI (GitHub Repo)",
+      "summary": "Zed's GPU-accelerated Rust UI framework has its own repository and combines immediate-mode and retained-mode techniques."
+    },
+    {
+      "url": "https://nango.dev/blog/lessons-from-operating-api-auth-for-900-apis/?utm_source=tldrdev",
+      "title": "What We Learned Operating Auth for 1,000+ APIs",
+      "summary": "After losing rotated OAuth credentials in production, Nango began persisting replacement tokens immediately and serializing refreshes per connection."
+    },
+    {
+      "url": "https://frn.sh/postgres-io/?utm_source=tldrdev",
+      "title": "A Short History of Read Streams in Postgres",
+      "summary": "Postgres read streams let scans look ahead and combine adjacent disk pages into one read even when their destination buffers are scattered in memory."
+    },
+    {
+      "url": "https://github.com/google-labs-code/stitch-skills?utm_source=tldrdev",
+      "title": "Stitch Skills (GitHub Repo)",
+      "summary": "Google's Stitch skills give coding agents reusable workflows for working with the Stitch MCP server."
+    }
+  ]
+}

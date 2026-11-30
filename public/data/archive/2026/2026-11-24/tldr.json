@@ -1,0 +1,83 @@
+{
+  "name": "TLDR",
+  "date": "2026-11-24",
+  "articleCount": 15,
+  "source": "TLDR",
+  "articles": [
+    {
+      "url": "https://www.cnbc.com/2026/11/23/trump-nvidia-jensen-huang.html?utm_source=tldrnewsletter",
+      "title": "Trump sealed deal for Nvidia to rehire Jensen Huang as CEO",
+      "summary": "President Trump made a personal promise that Jensen Huang had not broken national security laws. The sharp stock price drop after his resignation and questions about the leadership of the interim CEO also spurred the board's decision. Nvidia's newly appointed board chair had previously stated that the board did not intend to reinstate Huang as CEO. Trump believes his administration's close working relationship with Huang gives the US its best opportunity to protect national security and prevent cutting-edge AI chips from reaching banned customers."
+    },
+    {
+      "url": "https://www.bloomberg.com/news/articles/2026-11-23/openai-staffer-likely-captured-secrets-on-hidden-bug-us-says?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5NTQ5NjMwMCwiZXhwIjoxNzk2MTAxMTAwLCJhcnRpY2xlSWQiOiJUT1o2VVdLSVVQUzEwMCIsImJjb25uZWN0SWQiOiJBOEExRDhFQTI5OTc0OTRGQTQ1QUE2REJBMjAwNTM3MSJ9.N7ikxB_CzK7JVs74WFY_eWYh8e8c-872QbDRx1wp95s&amp;utm_source=tldrnewsletter",
+      "title": "OpenAI Staffer Likely Captured Secrets on Hidden Bug, US Says",
+      "summary": "Abdulrahman Alfozan, a former engineer at OpenAI, has pleaded not guilty to an eavesdropping charge for bugging an office conference room, likely to intercept trade secrets. He has requested bail, but there are concerns that he may try to flee before trial given his relatively weak ties to the US and the considerable resources and connections he has to Saudi Arabia. The government has so far located hundreds of audio files on Alfozan's computer, many of which involve discussions of what may be trade secrets. He appears to have uploaded at least some of the recordings to Dropbox."
+    },
+    {
+      "url": "https://electrek.co/2026/11/23/tesla-fsd-v15-ai4-last-shot-compute-limit/?utm_source=tldrnewsletter",
+      "title": "Tesla FSD v15 is AI4's last shot as Musk reveals how little compute is left",
+      "summary": "Tesla's FSD v15 is the company's last real shot at delivering unsupervised self-driving on the AI4 computer. The next-gen A15 chip will not be coming to cars, and the mid-cycle AI4.5 upgrade had its RAM cut from 32GB to 24GB. The mid-cycle refresh exists mainly because Tesla needs a new memory type it can actually buy. The cost of the AI4 chip is now twice as much due to memory and storage price hikes."
+    },
+    {
+      "url": "https://www.quantamagazine.org/the-incredible-elegant-dna-repair-system-makes-gene-editing-work-20261123/?utm_source=tldrnewsletter",
+      "title": "The Incredible, Elegant DNA Repair System Makes Gene Editing Work",
+      "summary": "Cells have a native repair mechanism for DNA that recognizes and replaces faulty DNA before lasting damage or dysfunction can set in. This ability evolved essentially at the same time as DNA, as it is impossible to have stable genetic information without DNA repair. The mechanisms are essential to the evolutionary lineage of all known life. Scientists and doctors experimenting with gene editing use these natural self-editing and repair tools to insert, delete, or mutate genes to study and treat disease."
+    },
+    {
+      "url": "https://danni763618.typeform.com/to/H1tYViME?utm_source=tldrnewsletter",
+      "title": "Become a founding member of TLDR's AI community (2 minute form)",
+      "summary": "TLDR is launching a curated community for AI builders to discuss major news and launches. The best links and comments will be featured in TLDR AI. Apply here to join."
+    },
+    {
+      "url": "https://davidtemkin.github.io/declarelang/?utm_source=tldrnewsletter",
+      "title": "Declare (Website)",
+      "summary": "Declare is a domain-specific UI language for humans and AI agents. It turns prototypes into structured and verifiable apps with the design written plainly in the code. Examples of apps created with Declare are available."
+    },
+    {
+      "url": "https://community.tldr.tech/t/how-do-you-deal-with-ai-brain-frying?utm_source=tldrnewsletter",
+      "title": "How do you deal with AI brain frying? (TLDR Community)",
+      "summary": "One user suggested having agents test competing options, make reversible calls themselves, and ask for help when a choice is hard to undo. Another commenter has their agents send a daily batch of questions to a reMarkable tablet so they can think them through with a pen. Share your anti-brain fry tips →"
+    },
+    {
+      "url": "https://www.phoronix.com/news/Ladybird-Browser-Alpha?utm_source=tldrnewsletter",
+      "title": "Ladybird Web Browser/Engine Reaches Alpha",
+      "summary": "The Ladybird open source desktop web browser was built from scratch with its own independent web engine. After four years of dedicated development, it has now entered its alpha phase. Usability is still modest, but the browser is functional. Some websites will still crash. The alpha build is available for macOS and Linux."
+    },
+    {
+      "url": "https://jan.miksovsky.com/posts/2026/11-23-observing-users.html?utm_source=tldrnewsletter",
+      "title": "Watching users is how you make products better",
+      "summary": "Observing someone try to use your product is humbling and often excruciating. Watching a real user do realistic tasks will reveal problems you would have never guessed at, no matter how much careful thought you put into it. Some people have great difficulty acknowledging that the thing they helped make is the problem. Being afraid of feedback is a surefire way to create bad products."
+    },
+    {
+      "url": "https://windowsontheory.org/2026/11/23/human-empowerment-in-a-few-fake-graphs/?utm_source=tldrnewsletter",
+      "title": "Human empowerment in a few fake graphs",
+      "summary": "Humanity is capable of charting a path that ends up in both prosperity and sovereignty, but we cannot count on this happening by default."
+    },
+    {
+      "url": "https://tomassetti.me/legacy-modernization-llms-measured/?utm_source=tldrnewsletter",
+      "title": "Legacy Modernization with LLMs, measured",
+      "summary": "It costs about $1,100 at API prices for the first generation of a translation of more than half a million lines of source."
+    },
+    {
+      "url": "https://www.wsj.com/tech/ai/jensen-huang-is-back-at-nvidia-major-investigations-still-surround-him-c904001c?st=6oUoAT&amp;reflink=desktopwebshare_permalink&amp;utm_source=tldrnewsletter",
+      "title": "Jensen Huang Is Back at Nvidia. Major Investigations Still Surround Him",
+      "summary": "The wave of scrutiny surrounding Jensen Huang before his resignation isn't going away."
+    },
+    {
+      "url": "https://claude.com/resources/articles/introducing-claude-ship?utm_source=tldrnewsletter",
+      "title": "Introducing Claude Ship",
+      "summary": "Claude can now review, fix, and approve pull requests if a team's policy allows it."
+    },
+    {
+      "url": "https://jurajb.dev/coding-agents-mostly-waiting/?utm_source=tldrnewsletter",
+      "title": "My AI coding agents spend most of their time waiting",
+      "summary": "A developer discovered that their Claude Code agents were only running about 26% of the time."
+    },
+    {
+      "url": "https://community.tldr.tech/t/what-s-the-most-useful-rule-in-your-system-prompt-or-agents-md?utm_source=tldrnewsletter",
+      "title": "What's the most useful rule in your system prompt or AGENTS.md? (TLDR Community)",
+      "summary": "\"If an action can be undone, do it and tell me what you did\" lowered routine decisions. “Revise only on new evidence or arguments” kept Claude from flip-flopping when challenged. Share your best rules →"
+    }
+  ]
+}

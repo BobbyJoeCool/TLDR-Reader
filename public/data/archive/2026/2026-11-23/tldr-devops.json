@@ -1,0 +1,68 @@
+{
+  "name": "TLDR DevOps",
+  "date": "2026-11-23",
+  "articleCount": 12,
+  "source": "TLDR",
+  "articles": [
+    {
+      "url": "https://www.infoq.com/news/2026/11/google-substrate-gvisor-cncf/?utm_source=tldrdevops",
+      "title": "Google Donates Agent Substrate and gVisor to the CNCF to Secure AI Agents at Scale",
+      "summary": "Google is donating Agent Substrate and gVisor to the CNCF to help run AI agents securely at scale. Agent Substrate separates agent state from compute in pre-warmed Kubernetes pools, which Google says lets agents resume in under 500 milliseconds."
+    },
+    {
+      "url": "https://cloud.google.com/blog/products/networking/gke-dataplane-v2-in-place-migration/?utm_source=tldrdevops",
+      "title": "Introducing in-place migration to GKE Dataplane V2",
+      "summary": "Google Cloud released in-place migration to GKE Dataplane V2 in preview for VPC native clusters on GKE 1.35 or later. Teams can move from Dataplane V1 without building a parallel cluster, and they can roll back before finalization."
+    },
+    {
+      "url": "https://aws.amazon.com/blogs/containers/karpenter-v1-15-gpu-aware-provisioning-smarter-node-repair-and-more/?utm_source=tldrdevops",
+      "title": "Karpenter v1.15: GPU-aware provisioning, smarter node repair, and more",
+      "summary": "Karpenter v1.15 adds Dynamic Resource Allocation support to factor GPU topology and networking into provisioning decisions. It classifies node repair as a voluntary disruption that respects Pod Disruption Budgets. The update also introduces a pod deletion cost controller and CEL support for dynamic kubelet configurations."
+    },
+    {
+      "url": "https://lethain.com/passing-100-prs-in-a-week/?utm_source=tldrdevops",
+      "title": "Shipping 100+ PRs to production in a week",
+      "summary": "An engineering lead shipped 170 pull requests in a single week by optimizing development loops with AI tooling. Key steps included modernizing CI/CD, moving issue management from Jira to Linear, and building a cloud harness to run orchestrated agents. These changes addressed bottlenecks like slow approvals and inaccurate documentation in the knowledge base."
+    },
+    {
+      "url": "https://planetscale.com/blog/building-planetscale-with-insights-agent?utm_source=tldrdevops",
+      "title": "Building PlanetScale with Insights Agent",
+      "summary": "PlanetScale's database optimization agent added an index that made a production query slower because its SQL summary hid a 645-element IN list. Removing that list and filtering the small result set in Ruby cut average query time from 28.5 milliseconds to 1.95 milliseconds. Another change reordered a feature flag check, reducing database lookups from 28.7 million to 8.3 million per day."
+    },
+    {
+      "url": "https://aws.amazon.com/blogs/mt/an-ai-observability-framework-for-your-agentic-applications/?utm_source=tldrdevops",
+      "title": "An AI Observability Framework for Your Agentic Applications",
+      "summary": "AWS authors propose an observability framework for agentic applications that crosses four layers with three concerns: reliability, cost, and security. They recommend OpenTelemetry GenAI conventions and evaluation gates, arguing that agents rarely fail with errors and often return confident wrong answers."
+    },
+    {
+      "url": "https://platformengineering.org/blog/the-layer-of-your-platform-nobody-owns?utm_source=tldrdevops",
+      "title": "The layer of your platform nobody owns",
+      "summary": "Platform teams standardize nearly everything except the operating system under their clusters. Developers should use an immutable, API-managed OS such as Talos Linux, with declarative configuration and atomic upgrades, at the cost of losing interactive shell access."
+    },
+    {
+      "url": "https://betterdatacenterproject.com/2026/11/16/how-ai-is-powered-a-breakdown-of-byop-and-grid-power/?utm_source=tldrdevops",
+      "title": "87% of the Anthropic power will come from gas and 11% from coal in 2028",
+      "summary": "A case study estimates that Anthropic could emit 32 million metric tons of carbon dioxide in 2028. About 87% of its US power will come from gas and 11% from coal that year, with no direct renewable energy commitments in the US as of November."
+    },
+    {
+      "url": "https://surfingcomplexity.blog/2026/11/18/incidents-in-the-news/?utm_source=tldrdevops",
+      "title": "Incidents in the news",
+      "summary": "Surfing Complexity rounds up nine IT incidents reported between November 12 and 17, including an FAA ground stop, a Workday disaster recovery site writing to production databases, and a United outage. None involved cyberattacks."
+    },
+    {
+      "url": "https://cloudnativenow.com/features/red-hat-extends-openshift-alliance-with-microsoft-to-virtualization/?utm_source=tldrdevops",
+      "title": "Red Hat Extends OpenShift Alliance with Microsoft to Virtualization",
+      "summary": "Red Hat and Microsoft expanded their partnership to offer OpenShift on Azure that encapsulates Azure virtual machines using KubeVirt."
+    },
+    {
+      "url": "https://www.docker.com/blog/meet-the-new-docker-built-to-run-on-trust/?utm_source=tldrdevops",
+      "title": "Meet the New Docker: Built to Run on Trust",
+      "summary": "Docker launched a new brand framed around trust for the agentic era, including a redesigned Moby mascot."
+    },
+    {
+      "url": "https://cloud.google.com/blog/products/networking/ambient-networking-for-gke-sidecarless-service-mesh/?utm_source=tldrdevops",
+      "title": "Introducing ambient networking for GKE",
+      "summary": "Ambient networking for Google Kubernetes Engine is now generally available."
+    }
+  ]
+}
