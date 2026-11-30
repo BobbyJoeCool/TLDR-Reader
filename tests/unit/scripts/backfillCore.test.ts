@@ -152,6 +152,7 @@ describe("runBackfill", () => {
       noIssue: new Set<string>(),
       ingest: async (d: string) => { ingested.push(d); return result(d, statuses[d] ?? "written"); },
       publish: (m: string) => { published.push(m); return publishImpl ? publishImpl() : "pushed"; },
+      checkPublish: () => {},
       sleep: async () => { pauses++; },
       log: (l: string) => lines.push(l),
     };
@@ -217,6 +218,23 @@ describe("runBackfill", () => {
     expect(h.published).toEqual([]);
     expect(report.exitCode).toBe(0);
     expect(h.lines).toContain("  — 2026-11-27  not published yet (today, not recorded; the next run checks again)");
+  });
+
+  it("stops before fetching anything when publishing isn't possible from this branch (#18)", async () => {
+    const h = harness({});
+    h.deps.checkPublish = () => { throw new Error('Refusing to publish from branch "Voyager-Migration"'); };
+    const report = await runBackfill(base, h.deps);
+    expect(h.ingested).toEqual([]);
+    expect(h.published).toEqual([]);
+    expect(report.exitCode).toBe(1);
+    expect(h.lines.join("\n")).toContain('branch "Voyager-Migration"');
+  });
+
+  it("allows a dry run on any branch (#18)", async () => {
+    const h = harness({});
+    h.deps.checkPublish = () => { throw new Error("not main"); };
+    const report = await runBackfill({ ...base, dryRun: true }, h.deps);
+    expect(report.exitCode).toBe(0);
   });
 
   it("exits 1 when the git publish fails", async () => {

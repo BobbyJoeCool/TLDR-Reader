@@ -19,6 +19,7 @@ function harness(r: IngestResult, publishImpl: () => any = () => "pushed") {
   const deps: IngestTodayDeps = {
     ingest: async () => r,
     publish: (m) => { published.push(m); return publishImpl(); },
+    checkPublish: () => {},
     log: (l) => lines.push(l),
   };
   return { deps, published, lines, text: () => lines.join("\n") };
@@ -71,5 +72,16 @@ describe("runIngestToday", () => {
     // The workflow treats "No editions published" + exit 1 as success; a failed push must not say it.
     expect(h.text()).not.toContain("No editions published");
     expect(h.text()).toContain("Git push failed: push rejected");
+  });
+
+  it("stops before fetching when publishing isn't possible from this branch (#18)", async () => {
+    let ingested = false;
+    const h = harness(result("written"));
+    h.deps.ingest = async () => { ingested = true; return result("written"); };
+    h.deps.checkPublish = () => { throw new Error('Refusing to publish from branch "Voyager-Migration"'); };
+    expect(await runIngestToday(DATE, h.deps)).toBe(1);
+    expect(ingested).toBe(false);
+    expect(h.published).toEqual([]);
+    expect(h.text()).not.toContain("No editions published");
   });
 });

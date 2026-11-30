@@ -13,6 +13,12 @@ All notable changes to TLDR Reader are documented here.
 
 ---
 
+## [2.2.1] — 2026-11-30
+
+### Fixed
+
+- **Archive commits only go to `main`**: `npm run backfill` and `npm run ingest` now refuse to start, before fetching anything, when the checkout isn't on `main`. Before, they committed and pushed the archive to whatever branch was checked out, so the site never got those days. Dry runs and `INGEST_PUBLISH=none` work on any branch.
+
 ## [2.2.0] — 2026-11-29
 
 ### Added
