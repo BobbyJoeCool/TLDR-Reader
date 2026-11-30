@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import * as fs from "fs";
 import * as path from "path";
+import { execFileSync } from "child_process";
 import { iconSvg } from "../../../scripts/make-icons.mjs";
 
 const root = path.resolve(__dirname, "../../..");
@@ -69,5 +70,15 @@ describe("iconSvg (#21)", () => {
   });
   it("matches the committed favicon (run node scripts/make-icons.mjs after design changes)", () => {
     expect(fs.readFileSync(pub("favicon.svg"), "utf8")).toBe(iconSvg({ rounded: true }));
+  });
+});
+
+describe("icon files in git (#21)", () => {
+  it("aren't ignored, so a clean checkout and the Docker build get them", () => {
+    // `git check-ignore` exits 1 when nothing is ignored, which execFileSync throws on.
+    const files = ["public/icons/apple-touch-icon.png", "public/icons/icon-192.png", "public/icons/icon-512.png", "public/icons/icon-maskable-512.png", "public/favicon.svg", "public/manifest.webmanifest"];
+    let ignored = "";
+    try { ignored = execFileSync("git", ["check-ignore", ...files], { cwd: root, encoding: "utf8" }); } catch { /* none ignored */ }
+    expect(ignored.trim()).toBe("");
   });
 });
