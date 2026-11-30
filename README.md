@@ -151,9 +151,11 @@ npx tsx scripts/jobs/ingestToday.ts 2026-06-27   # equivalent longform
 | Setting | Default | Meaning |
 |---|---|---|
 | `ARCHIVE_DIR` | `public/data/archive` | Where the archive is read and written |
-| `INGEST_PUBLISH` | `git` | `git` commits and pushes after a run; `none` skips git entirely |
+| `INGEST_PUBLISH` | `git` | `git` commits and pushes after a run (only from `main`); `none` skips git entirely |
 
 ### Filling missing days (backfill)
+
+Run it from `main` (`git switch main && git pull` first): the archive commit and push go to the checked-out branch, so backfill and ingest refuse to start anywhere else. A `--dry-run`, or `INGEST_PUBLISH=none`, works on any branch.
 
 ```bash
 npm run backfill -- --dry-run              # list every missing weekday, fetch nothing

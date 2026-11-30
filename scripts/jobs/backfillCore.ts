@@ -11,7 +11,8 @@
  *
  * Exit codes:
  *   0  no gaps, or every gap was filled or recorded as no-issue
- *   1  the git publish failed (INGEST_PUBLISH=git only)
+ *   1  the git publish failed, or would have: not on main (INGEST_PUBLISH=git only;
+ *      checked before anything is fetched)
  *   2  at least one date failed to fetch and is still missing
  *   64 bad command-line arguments
  */
@@ -20,7 +21,7 @@ import { ARCHIVE_START, todayInChicago } from "../config/archive";
 import { readArchivedDates } from "../archive/archivedDates";
 import { readNoIssueDates } from "../archive/noIssueList";
 import { ingestDate, type IngestDeps, type IngestResult } from "./ingestDate";
-import { publish as realPublish, type PublishOutcome } from "./publish";
+import { publish as realPublish, assertCanPublish, type PublishOutcome } from "./publish";
 
 export interface BackfillOptions {
   /** Explicit dates; when given, range options are not allowed. */
@@ -179,6 +180,8 @@ export interface BackfillDeps extends IngestDeps {
   noIssue?: Set<string>;
   ingest?: (date: string, deps: IngestDeps) => Promise<IngestResult>;
   publish?: (message: string) => PublishOutcome;
+  /** Throws if publishing can't work here (wrong branch). Runs before any fetch. */
+  checkPublish?: () => void;
   /** Pause between dates. */
   pauseBetweenDates?: number;
 }
@@ -218,6 +221,13 @@ export async function runBackfill(opts: BackfillOptions, deps: BackfillDeps = {}
   if (opts.dryRun) {
     log("\nDry run: nothing fetched.");
     return { plan, results: [], publish: null, exitCode: 0 };
+  }
+
+  try {
+    (deps.checkPublish ?? (() => assertCanPublish()))();
+  } catch (e) {
+    log(`\n✗ ${(e as Error).message}\nNothing fetched.`);
+    return { plan, results: [], publish: "failed", exitCode: 1 };
   }
 
   const results: IngestResult[] = [];

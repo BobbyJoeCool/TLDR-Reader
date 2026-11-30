@@ -32,6 +32,10 @@ Moves TLDR Reader from Azure to a self-hosted server and makes it invite-only.
 - **Hosting**: the app, archive and API are served by one process on a home server, reached through a Cloudflare Tunnel, instead of Azure Static Web Apps.
 - **New address**: `tldr.bobbyjoecool.dev`.
 
+### Fixed
+
+- **Archive commits only go to `main`**: `npm run backfill` and `npm run ingest` now refuse to start, before fetching anything, when git publishing is on and the checkout isn't on `main`. Before, they committed and pushed the archive to whatever branch was checked out, so the site never got those days. Dry runs and `INGEST_PUBLISH=none` (the server's setting) work on any branch.
+
 ### Removed
 
 - Microsoft (Azure AD) sign-in.

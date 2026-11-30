@@ -8,7 +8,8 @@
  *   0 — at least one edition written and published (per-edition fetch
  *       failures are listed in a "⚠" line first)
  *   1 — no editions published and no fetches failed (weekend/holiday; the log
- *       says "No editions published"), OR the git publish failed. A past date
+ *       says "No editions published"), OR the git publish failed, OR the
+ *       checkout isn't on main (checked before fetching). A past date
  *       is recorded on the no-issue list and that record is published first.
  *   2 — nothing written AND one or more fetches failed: tldr.tech couldn't be
  *       reached (blocked, rate-limited, offline), NOT a day without newsletters
@@ -16,17 +17,26 @@
 
 import { EDITIONS } from "../config/newsletters";
 import { ingestDate, type IngestDeps, type IngestResult } from "./ingestDate";
-import { publish as realPublish, type PublishOutcome } from "./publish";
+import { publish as realPublish, assertCanPublish, type PublishOutcome } from "./publish";
 
 export interface IngestTodayDeps extends IngestDeps {
   ingest?: (date: string, deps: IngestDeps) => Promise<IngestResult>;
   publish?: (message: string) => PublishOutcome;
+  /** Throws if publishing can't work here (wrong branch). Runs before any fetch. */
+  checkPublish?: () => void;
 }
 
 export async function runIngestToday(date: string, deps: IngestTodayDeps = {}): Promise<0 | 1 | 2> {
   const log = deps.log ?? ((line: string) => console.log(line));
   const ingest = deps.ingest ?? ingestDate;
   const doPublish = deps.publish ?? ((m: string) => realPublish(m));
+
+  try {
+    (deps.checkPublish ?? (() => assertCanPublish()))();
+  } catch (e) {
+    log(`\n✗ ${(e as Error).message}\nNothing fetched.`);
+    return 1;
+  }
 
   log(`\nScraping TLDR editions for ${date}...\n`);
   const result = await ingest(date, { fetchIssue: deps.fetchIssue, sleep: deps.sleep, log });
