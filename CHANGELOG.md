@@ -13,11 +13,35 @@ All notable changes to TLDR Reader are documented here.
 
 ---
 
-## [2.2.1] — 2026-11-30
+## [3.0.0] — Unreleased
+
+Moves TLDR Reader from Azure to a self-hosted server and makes it invite-only.
+
+### Added
+
+- **Invite-only sign-in** through Cloudflare Access: invitees sign in with Google, a one-time PIN sent by email, or a passkey, with no account to create.
+- **User allow-list** in the app (`users` table), checked on every API request, with `npm run users -- list | invite | disable | enable`.
+- **Clear messages** when an account isn't invited or has been turned off, when a session has ended, and when the server can't be reached.
+- **Self-healing daily ingest**: the server's cron job backfills the last 14 days, so missed days fill themselves in, and reports each run to Healthchecks.io.
+- **Docker image and compose files** for the server, and a compose file for running the whole stack locally.
+- **One-time migration scripts** from Cosmos DB to PostgreSQL.
+
+### Changed
+
+- **Backend**: an Express server replaces Azure Functions, and PostgreSQL replaces Cosmos DB. API routes and responses are unchanged. Each flag and save is its own row, so two tabs saving at once can't overwrite each other.
+- **Hosting**: the app, archive and API are served by one process on a home server, reached through a Cloudflare Tunnel, instead of Azure Static Web Apps.
+- **New address**: `tldr.bobbyjoecool.dev`.
 
 ### Fixed
 
-- **Archive commits only go to `main`**: `npm run backfill` and `npm run ingest` now refuse to start, before fetching anything, when the checkout isn't on `main`. Before, they committed and pushed the archive to whatever branch was checked out, so the site never got those days. Dry runs and `INGEST_PUBLISH=none` work on any branch.
+- **Archive commits only go to `main`**: `npm run backfill` and `npm run ingest` now refuse to start, before fetching anything, when git publishing is on and the checkout isn't on `main`. Before, they committed and pushed the archive to whatever branch was checked out, so the site never got those days. Dry runs and `INGEST_PUBLISH=none` (the server's setting) work on any branch.
+
+### Removed
+
+- Microsoft (Azure AD) sign-in.
+- The unused `gh-pages` deploy script.
+
+---
 
 ## [2.2.0] — 2026-11-29
 

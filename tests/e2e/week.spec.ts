@@ -1,13 +1,7 @@
-import { test, expect } from "@playwright/test";
-import { serveFixtureArchive, fakeUserApi, setToday, goTo, pickDay } from "./helpers";
+import { test, expect, setToday, goTo, pickDay } from "./helpers";
 
 // Fixture archive: manifest-2026 holds weeks of Dec 21 and Dec 28 (Mon–Thu);
 // manifest-2027 holds Fri Jan 1 (still in the Dec 28 week) and the week of Jan 4.
-
-test.beforeEach(async ({ page }) => {
-  await serveFixtureArchive(page);
-  await fakeUserApi(page);
-});
 
 test("This Week shows the first week of the new year in January", async ({ page }) => {
   await setToday(page, "2027-01-05");

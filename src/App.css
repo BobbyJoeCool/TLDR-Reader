@@ -58,6 +58,12 @@
   margin-bottom: 12px;
 }
 
+.auth-heading {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--text);
+}
+
 .auth-btn {
   display: flex;
   align-items: center;

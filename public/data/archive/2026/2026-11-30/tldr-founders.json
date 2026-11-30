@@ -1,0 +1,73 @@
+{
+  "name": "TLDR Founders",
+  "date": "2026-11-30",
+  "articleCount": 13,
+  "source": "TLDR",
+  "articles": [
+    {
+      "url": "https://x.com/hnshah/status/2126857866116227527?utm_source=tldrfounders",
+      "title": "The Accidental Organization",
+      "summary": "Organizations generally begin with something worth accomplishing, and you gradually assemble the resources necessary to pursue it. With AI, that sequence can happen in reverse, and you acquire capabilities, experiment with them, and build systems to coordinate their activities before you have something to do with them. This has been happening with founders for years: they hire in anticipation of growth and introduce processes to solve problems they haven't encountered. AI makes it possible to indulge these impulses with much less financial commitment."
+    },
+    {
+      "url": "https://departmentofproduct.substack.com/p/why-saas-cant-compete-with-the-ai?utm_source=tldrfounders",
+      "title": "Why SaaS can't compete with the AI Labs",
+      "summary": "Frontier lab subscriptions are creating a weird market distortion where individual users are effectively around 30 to 50 times more cash efficient per token than the labs. This is why it is so hard to compete with them. Companies need to let customers bring their own existing AI plans, charge for outcomes and not access, and move repeat work away from AI entirely and onto cheaper automation. This subsidized access to models might not last forever."
+    },
+    {
+      "url": "https://x.com/gokulr/status/2127073976857821660?utm_source=tldrfounders",
+      "title": "Building a Product Kill Function",
+      "summary": "AI is massively compressing product timelines and increasing competition from all directions. Every startup needs a system to churn out new products, and also to kill them. The decision to determine if and when a new product bet should be killed is usually made through an unclear mix of gut, instinct, and data. Making the decision to kill data-driven is a clean way to operationalize the kill decision."
+    },
+    {
+      "url": "https://wrightmode.substack.com/p/stop-building-ai-agents-i-run-my?utm_source=tldrfounders",
+      "title": "Stop building AI agents. I run my business on 150+ Claude skills instead",
+      "summary": "Solo founder Brooke Wright runs her business on more than 150 Claude skills instead of a fleet of agents, framing an agent as a new hire and a skill as the training manual for the assistant you already have. One skill sweeps her inboxes every Monday morning and files every receipt. This post walks five levels, from a first skill to one that runs on a schedule and reports back, with no code."
+    },
+    {
+      "url": "https://developers.google.com/search/docs/fundamentals/gen-ai-attribution-factuality?utm_source=tldrfounders",
+      "title": "Attribution and factuality in Search generative AI features",
+      "summary": "Google Search's generative AI features link to web pages that support the information in responses. This page contains information to help developers understand how these links are chosen to help them make sure their content is represented accurately. It covers how sources are selected and linked, how Google ensures accuracy and attribution, best practices for accurate attribution, and how to troubleshoot and report issues."
+    },
+    {
+      "url": "https://aisuite.zoom.com/slides?utm_source=tldrfounders",
+      "title": "Zoom Slides (Website)",
+      "summary": "Zoom Slides can create decks, work in meetings, and fit in your existing presentation workflow. It uses AI to analyze your content and automatically organize it into a structured slide deck with suggested layouts and sections. The slides are editable, and users can modify text, adjust layouts, replace visuals, and add new slides just like in any professional presentation editor. Zoom Slides is designed to work directly inside Zoom meetings, and it supports importing and exporting .pptx files."
+    },
+    {
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-s3-intelligent-tiering-default-storage-class/?utm_source=tldrfounders",
+      "title": "Amazon S3 now supports setting S3 Intelligent-Tiering as the default storage class",
+      "summary": "Amazon S3 general-purpose buckets can now be configured with S3 Intelligent-Tiering as the default storage class. Objects uploaded without a specified storage class are automatically stored in S3 Intelligent-Tiering instead of S3 Standard. S3 Intelligent-Tiering automatically moves objects between access tiers as access patterns change. It delivers storage cost savings with no retrieval fees and no operational overhead. This feature is available in all AWS Regions at no additional charge beyond standard S3 Intelligent-Tiering pricing."
+    },
+    {
+      "url": "https://brycewatson.com/research/partaker-mckinsey-lessons/?utm_source=tldrfounders",
+      "title": "Eric Partaker's nine McKinsey lessons, 80/20 to 10x seats",
+      "summary": "Eric Partaker is a former McKinsey consultant who later co-founded the Chilango restaurant chain. He has advised large companies at McKinsey, helped grow Skype before eBay bought it for $2.6 billion, and has since coached more than a thousand founders and CEOs. This post contains notes from a talk where he walks through nine thinking tools he learned at McKinsey. A link to the full 23-minute video is available."
+    },
+    {
+      "url": "https://tldr.tech/community/t/what-have-you-tried-and-failed-to-automate-with-ai?utm_source=tldrfounders",
+      "title": "What have you tried and failed to automate with AI? (TLDR Community)",
+      "summary": "TLDR readers report models struggle with dirty legacy data, edge-case-heavy compliance, authentic human voice, and being put in charge of an entire workflow rather than a single narrow step. AI has made it trivially easy to get a project 90% of the way to the finish line, but struggles in the last 10%. What have you failed to automate? →"
+    },
+    {
+      "url": "https://falkster.com/blog/pmm-transition-adoption-is-the-deliverable?utm_source=tldrfounders",
+      "title": "700 Workday customers turned on an adoption agent. Adoption is the deliverable now",
+      "summary": "On Workday's November 24 earnings call, CEO Aneel Bhusri named customer adoption of its AI offerings one of the things he is most focused on, and product SVP Max Wessel said more than 700 customers activated Workday's adoption agent in its first three months."
+    },
+    {
+      "url": "https://hackernoon.com/monthly-churn-times-12-is-not-annual-churn?utm_source=tldrfounders",
+      "title": "Monthly Churn Times 12 Is Not Annual Churn",
+      "summary": "A revenue operations lead shows 2% monthly churn compounds to 21.5% a year and shares SQL to track churn by cohort and tenure."
+    },
+    {
+      "url": "https://tldr.tech/community/t/what-have-you-stopped-paying-for-because-of-ai?utm_source=tldrfounders",
+      "title": "What have you stopped paying for because of AI? (TLDR Community)",
+      "summary": "TLDR readers report churning from their CMS, agencies, freelancers, design services, and even patent agents. What have you canceled? →"
+    },
+    {
+      "url": "https://paddo.dev/blog/one-human-company/?utm_source=tldrfounders",
+      "title": "The One-Human Company: Shipping Software From the Client's Inbox",
+      "summary": "Clients of a solo software operator keep sending requests over email and chat. Agents check the live system and propose a plan for each request."
+    }
+  ]
+}
