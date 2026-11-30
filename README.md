@@ -46,6 +46,7 @@ Live at [tldr.bobbyjoecool.dev](https://tldr.bobbyjoecool.dev): invite-only, so 
 | **Reading List** | Articles you've flagged for later, with read/unread tracking |
 | **Saved Articles** | Permanently saved articles, organized by newsletter edition |
 | **Landing Page** | Hub screen with navigation tiles and a quick usage guide |
+| **Home-screen app** | Add to Home Screen in Safari (or install on Android) for a "TLDR" icon that opens full screen like an app |
 
 ---
 
