@@ -19,7 +19,7 @@ Moves TLDR Reader from Azure to a self-hosted server and makes it invite-only.
 
 ### Added
 
-- **Invite-only sign-in** through Cloudflare Access: invitees sign in with Google or a one-time PIN sent by email, with no account to create.
+- **Invite-only sign-in** through Cloudflare Access: invitees sign in with Google, a one-time PIN sent by email, or a passkey, with no account to create.
 - **User allow-list** in the app (`users` table), checked on every API request, with `npm run users -- list | invite | disable | enable`.
 - **Clear messages** when an account isn't invited or has been turned off, when a session has ended, and when the server can't be reached.
 - **Self-healing daily ingest**: the server's cron job backfills the last 14 days, so missed days fill themselves in, and reports each run to Healthchecks.io.

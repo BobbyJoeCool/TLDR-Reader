@@ -31,7 +31,7 @@ Live at [tldr.bobbyjoecool.dev](https://tldr.bobbyjoecool.dev): invite-only, so 
 
 | | |
 |---|---|
-| **Implemented** | This Week / Last Week browsing by day and edition, archive calendar, Reading List (flag), Saved Articles (star), invite-only sign-in through Cloudflare Access (Google or an emailed one-time PIN) with per-user state in PostgreSQL, and a weekday ingestion job on a self-hosted server that fills in any missed days on its own. |
+| **Implemented** | This Week / Last Week browsing by day and edition, archive calendar, Reading List (flag), Saved Articles (star), invite-only sign-in through Cloudflare Access (Google, an emailed one-time PIN, or a passkey) with per-user state in PostgreSQL, and a weekday ingestion job on a self-hosted server that fills in any missed days on its own. |
 | **Tested** | Vitest unit tests for the server (Access token checks, the user allow-list, every API action against a real Postgres via PGlite), the ingestion and backfill scripts, the Cosmos migration, and the sign-in and archive hooks. Playwright E2E runs the real server and database for This Week, Last Week, the Archive across a year boundary, the Reading List, Saved Articles and the sign-in states, on desktop and phone layouts, against saved fixtures (never the live TLDR site). |
 | **Planned** | Edition and date filters and keyword search for Saved Articles. |
 
@@ -111,14 +111,14 @@ Greyed-out dates have no articles (weekends, gaps in the data, future dates).
 | Frontend | React + Vite |
 | API and web server | Node.js + Express (`server/`), one process serving the app, the archive and `/api` |
 | Database | PostgreSQL 17 (users, reading lists, saved articles) |
-| Auth | Cloudflare Access (Google or one-time PIN) in front of the site, plus the app's own user allow-list |
+| Auth | Cloudflare Access (Google, one-time PIN or passkey) in front of the site, plus the app's own user allow-list |
 | Hosting | Docker Compose on a home server, reached through a Cloudflare Tunnel |
 | Article data | Static JSON files in the archive folder, served as-is |
 | Ingestion | Node.js + Cheerio scraper, run by cron on the server |
 
 ### How sign-in works
 
-1. Cloudflare Access sits in front of the hostname. Only emails on its allow-list can sign in (with Google, or a 6-digit code sent by email); everyone else never reaches the server.
+1. Cloudflare Access sits in front of the hostname. Only emails on its allow-list can sign in (with Google, a 6-digit code sent by email, or a passkey); everyone else never reaches the server.
 2. Access attaches a signed token to every request. The server verifies it (signature, expiry, issuer, and the app's audience tag) on every request, because other containers on the server could otherwise reach the app directly.
 3. `/api` also checks the email against the app's `users` table. An invited user becomes active the first time they sign in; anyone not in the table, or disabled, gets a 403 and a "not invited" page.
 

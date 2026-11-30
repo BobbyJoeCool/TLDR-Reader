@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
  * Who's signed in, from the app's own API.
  *
  * Sign-in itself happens before the app loads: Cloudflare Access shows its
- * login page (Google or an emailed PIN) in front of the whole site. By the
+ * login page (Google, an emailed PIN, or a passkey) in front of the whole site. By the
  * time this runs, the request already carries Access's token, and /api/me
  * says whether that email is an active user of the app.
  *
