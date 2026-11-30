@@ -1,0 +1,18 @@
+{
+  "name": "TLDR",
+  "date": "2026-12-22",
+  "articleCount": 2,
+  "source": "TLDR",
+  "articles": [
+    {
+      "url": "https://example.com/tldr/2026-12-22/1",
+      "title": "TLDR story 1 for 2026-12-22",
+      "summary": "Fixture summary 1 for TLDR on 2026-12-22."
+    },
+    {
+      "url": "https://example.com/tldr/2026-12-22/2",
+      "title": "TLDR story 2 for 2026-12-22",
+      "summary": "Fixture summary 2 for TLDR on 2026-12-22."
+    }
+  ]
+}

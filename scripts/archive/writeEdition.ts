@@ -8,14 +8,9 @@
 
 import * as fs from "fs";
 import * as path from "path";
+import { getArchiveRoot } from "../config/archive";
 import type { Article } from "../scraper/parseIssue";
 
-/**
- * Absolute path to the archive root, resolved relative to this file's location.
- * `__dirname` is `scripts/archive/`, so `../../public/data/archive` lands at the
- * repository root's `public/data/archive/` directory.
- */
-const ARCHIVE_ROOT = path.resolve(__dirname, "../../public/data/archive");
 
 /**
  * Writes one edition's articles to disk as a JSON file.
@@ -48,7 +43,7 @@ export function writeEdition(
 ): void {
   // Extract the four-digit year to build the two-level directory path.
   const year = date.slice(0, 4);
-  const dayDir = path.join(ARCHIVE_ROOT, year, date);
+  const dayDir = path.join(getArchiveRoot(), year, date);
 
   // Create the full directory tree in one call; { recursive: true } is a no-op
   // if the directories already exist, so this is safe to call on every run.

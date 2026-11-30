@@ -13,6 +13,27 @@ All notable changes to TLDR Reader are documented here.
 
 ---
 
+## [2.2.0] — 2026-11-29
+
+### Added
+
+- **Backfill command** (`npm run backfill`): finds every weekday missing from the archive since 2026-06-10 and fetches it, with one commit for the whole run. Supports `--dry-run`, `--from`/`--to`, `--days N`, explicit dates, and `--recheck`.
+- **No-issue list**: past weekdays TLDR didn't publish are recorded in `no-issue-{year}.json` and committed, so backfill doesn't re-fetch holidays. Today is never recorded, since its newsletters may not be out yet.
+- **`ARCHIVE_DIR` and `INGEST_PUBLISH` settings** for the ingest scripts: write the archive somewhere else, and skip git when nothing needs publishing.
+- **Test suite**: Vitest unit tests and Playwright E2E tests (`npm test`, `npm run test:e2e`), using saved fixtures instead of the live TLDR site.
+
+### Fixed
+
+- **Year rollover**: the app no longer hard-codes 2026. It loads every year's manifest and merges weeks that span New Year, so This Week, Last Week and the Archive keep showing new days after January 1, 2027.
+- **Reading List errors on phones**: when the reading list fails to load, the phone layout now shows the same error banner as desktop instead of an empty list.
+- **Week order after backfill**: adding a day from an older week no longer moves that week to the top of the year manifest (where the app would have shown it as This Week).
+
+### Changed
+
+- "Today" for `npm run ingest` with no date is now the date in Central time rather than UTC. Same result at the 9:30 AM run; differs only for runs after 6 PM Central.
+
+---
+
 ## [2.1.0] — 2026-06-27
 
 ### Changed

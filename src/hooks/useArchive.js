@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback, useRef, useMemo } from 'react';
+import { manifestYears, mergeManifests, dayPath } from '../lib/archiveManifest';
 
 export function useArchive() {
   const [manifest, setManifest] = useState(null);
@@ -9,12 +10,21 @@ export function useArchive() {
   const requested = useRef(new Set());
 
   useEffect(() => {
-    fetch('/data/archive/manifest-2026.json')
-      .then((r) => {
-        if (!r.ok) throw new Error('Failed to load archive manifest');
-        return r.json();
+    // Load every year's manifest (a missing year is fine: it just isn't
+    // published yet) and merge them, so weeks that span New Year and the
+    // archive calendar keep working after January 1.
+    Promise.all(
+      manifestYears().map((year) =>
+        fetch(`/data/archive/manifest-${year}.json`)
+          .then((r) => (r.ok ? r.json() : null))
+          .catch(() => null)
+      )
+    )
+      .then((manifests) => {
+        const merged = mergeManifests(manifests);
+        if (!merged) throw new Error('Failed to load archive manifest');
+        setManifest(merged);
       })
-      .then(setManifest)
       .catch((e) => setError(e.message))
       .finally(() => setLoading(false));
   }, []);
@@ -23,10 +33,10 @@ export function useArchive() {
     if (requested.current.has(date)) return;
     requested.current.add(date);
 
-    const year = '2026';
+    const dir = dayPath(date);
     setLoadingDates((prev) => ({ ...prev, [date]: true }));
 
-    fetch(`/data/archive/${year}/${date}/manifest.json`)
+    fetch(`${dir}/manifest.json`)
       .then((r) => {
         if (!r.ok) throw new Error(`No data for ${date}`);
         return r.json();
@@ -34,7 +44,7 @@ export function useArchive() {
       .then(({ editions }) =>
         Promise.all(
           editions.map(({ name, file }) =>
-            fetch(`/data/archive/${year}/${date}/${file}`)
+            fetch(`${dir}/${file}`)
               .then((r) => (r.ok ? r.json() : null))
               .then((data) => (data ? { name, articles: data.articles } : null))
           )

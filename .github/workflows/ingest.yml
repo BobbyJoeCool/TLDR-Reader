@@ -18,7 +18,7 @@ on:
   workflow_dispatch:
     inputs:
       date:
-        description: "Date to scrape (YYYY-MM-DD). Blank = today (UTC)."
+        description: "Date to scrape (YYYY-MM-DD). Blank = today (Central time)."
         required: false
         default: ""
 

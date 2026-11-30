@@ -8,18 +8,14 @@
  * records which weekdays (monday–friday) have a date string. Days with no
  * issue (gaps, weekends) are simply absent from the `days` object.
  *
- * Historical week entries are never modified — only the current week is updated.
+ * Only the week containing the written date is modified; weeks are kept
+ * sorted newest first.
  */
 
 import * as fs from "fs";
 import * as path from "path";
+import { getArchiveRoot } from "../config/archive";
 
-/**
- * Absolute path to the archive root.
- * `__dirname` is `scripts/archive/`, so `../../public/data/archive` resolves
- * to the repository's `public/data/archive/` directory.
- */
-const ARCHIVE_ROOT = path.resolve(__dirname, "../../public/data/archive");
 
 /**
  * Returns the Monday (start of the ISO week) for the given date as YYYY-MM-DD.
@@ -100,16 +96,18 @@ function getDayName(dateStr: string): string {
  * Behavior:
  *   - If the file doesn't exist yet, initializes a fresh manifest for the year.
  *   - Finds the week object whose `weekStart` matches the Monday of `date`.
- *   - If no matching week exists, creates a new one and inserts it at position 0
- *     (`unshift`) so the newest week always appears first in the array.
- *   - Sets `week.days[dayName] = date` and saves the file.
+ *   - If no matching week exists, creates a new one.
+ *   - Sets `week.days[dayName] = date`, then sorts the weeks newest first and
+ *     saves the file. Sorting (rather than always inserting at the front) keeps
+ *     the order right when backfill adds a week that's older than the newest
+ *     one; the app treats `weeks[0]` as "This Week".
  *   - Never modifies any week other than the one containing `date`.
  *
  * @param date - Publication date in YYYY-MM-DD format.
  */
 export function writeYearManifest(date: string): void {
   const year = date.slice(0, 4);
-  const manifestPath = path.join(ARCHIVE_ROOT, `manifest-${year}.json`);
+  const manifestPath = path.join(getArchiveRoot(), `manifest-${year}.json`);
 
   // Attempt to load the existing manifest; fall back to an empty skeleton if the
   // file doesn't exist yet (first scrape of a new year) or can't be parsed.
@@ -127,13 +125,17 @@ export function writeYearManifest(date: string): void {
   // this is the first day of a new week that hasn't been seen before.
   let week = yearManifest.weeks.find((w: any) => w.weekStart === weekStart);
   if (!week) {
-    // New week — create it and prepend to keep the array newest-first.
+    // New week. It may be older than weeks already present (backfill), so it's
+    // placed by the sort below rather than always at the front.
     week = { weekStart, days: {} };
-    yearManifest.weeks.unshift(week); // unshift inserts at index 0 (front of array)
+    yearManifest.weeks.push(week);
   }
 
   // Record this date under its weekday name (e.g. days.friday = "2026-06-27").
   week.days[dayName] = date;
+
+  // Newest week first. weekStart is YYYY-MM-DD, so string order is date order.
+  yearManifest.weeks.sort((a: any, b: any) => b.weekStart.localeCompare(a.weekStart));
 
   // Write with 2-space indentation and a trailing newline for clean git diffs.
   fs.writeFileSync(manifestPath, JSON.stringify(yearManifest, null, 2) + "\n");
