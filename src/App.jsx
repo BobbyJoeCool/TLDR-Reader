@@ -24,7 +24,7 @@ export default function App() {
     '(min-width: 768px) and (orientation: landscape), (min-width: 1024px)'
   );
 
-  const { user, login, logout } = useAuth();
+  const { status: authStatus, reason: authReason, user, login, logout } = useAuth();
   const { loading, thisWeekDays, lastWeekDays, availableDates, loadDay, getDay, isDayLoading } = useArchive();
   const { flagged, flaggedUrls, loading: usLoading, error: usError, toggleFlag, toggleRead } = useUserState(user);
   const { saved, savedUrls, loading: savedLoading, error: savedError, toggleSave } = useSavedArticles(user);
@@ -68,8 +68,8 @@ export default function App() {
 
   const handleUnflag = (url) => toggleFlag({ url });
 
-  if (user === undefined || user === null) {
-    return <AuthGate user={user} login={login} />;
+  if (authStatus !== 'signed-in') {
+    return <AuthGate status={authStatus} reason={authReason} login={login} logout={logout} />;
   }
 
   const weekLabel = page === 'thisWeek' ? 'This Week' : 'Last Week';

@@ -6,10 +6,9 @@ function getGreeting() {
 }
 
 function getName(user) {
-  if (!user?.userDetails) return 'there';
-  const raw = user.userDetails.includes('@')
-    ? user.userDetails.split('@')[0]
-    : user.userDetails;
+  const source = user?.displayName || user?.email;
+  if (!source) return 'there';
+  const raw = source.includes('@') ? source.split('@')[0] : source;
   const first = raw.split('.')[0];
   return first.charAt(0).toUpperCase() + first.slice(1);
 }

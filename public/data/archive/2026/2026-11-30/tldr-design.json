@@ -1,0 +1,83 @@
+{
+  "name": "TLDR Design",
+  "date": "2026-11-30",
+  "articleCount": 15,
+  "source": "TLDR",
+  "articles": [
+    {
+      "url": "https://9to5mac.com/2026/11/27/whatsapp-announces-travel-esims-tests-view-once-texts-and-a-cleaner-interface/?utm_source=tldrdesign",
+      "title": "WhatsApp announces travel eSIMs, tests view-once texts and a cleaner interface",
+      "summary": "WhatsApp has announced plans to let users purchase and install international travel eSIMs directly within the app while retaining their existing phone numbers. The company is also testing disappearing text messages that recipients can view only once, with restrictions on screenshots, copying, and forwarding. Another iOS beta introduces a more minimalist navigation bar by removing text labels beneath icons while retaining its Liquid Glass design."
+    },
+    {
+      "url": "https://techcrunch.com/2026/11/24/pinterest-will-now-let-parents-limit-the-ai-generated-content-their-teens-see/?utm_source=tldrdesign",
+      "title": "Pinterest Will Now Let Parents Limit the AI-Generated Content Their Teens See",
+      "summary": "Pinterest now lets parents limit how much AI-generated content their teens see, one of the first major social platforms to offer such a control. The setting arrives with options to stop video auto-play and adjust notification volume, plus a redesigned Parental Controls Page that also covers personalized ads. Other platforms have mostly limited teens' access to AI chatbots, while feed-level controls remain scarce."
+    },
+    {
+      "url": "https://www.dezeen.com/2026/11/26/visa-logo-redesign-base-design/?utm_source=tldrdesign",
+      "title": "Base Design gives Visa a brand refresh \"for the next generation\"",
+      "summary": "Base Design has refreshed Visa's visual identity, introducing a compact symbol derived from its existing wordmark while preserving the recognizable logo. The agency collaborated with Displaay Type Foundry to develop Visa Sans, a bespoke typeface designed to support the company's global communications. The updated visual language also introduces a flexible, colorful graphic device, balancing brand recognition with greater creative versatility."
+    },
+    {
+      "url": "https://uxdesign.cc/the-end-of-the-interface-is-the-beginning-of-design-69752781d066?utm_source=tldrdesign",
+      "title": "The end of the interface is the beginning of design",
+      "summary": "As AI agents increasingly generate personalized interfaces, designers may lose direct control over how users experience digital products. Design systems will need to evolve beyond reusable components into ontologies that define the meaning, relationships, intentions, and behavioral rules behind interface elements. This shift moves design away from visual execution and back toward problem-solving, with designers and DesignOps teams responsible for establishing the underlying information structures that enable adaptive experiences."
+    },
+    {
+      "url": "https://falkster.com/blog/evals-for-designers?utm_source=tldrdesign",
+      "title": "Evals for Designers: Turn Taste Into a Test Anyone Can Run",
+      "summary": "Traditional design critiques cannot keep pace with AI products that generate thousands of unique outputs, making systematic evaluations essential for maintaining experience quality. Designers can translate subjective judgment into measurable criteria by reviewing real AI outputs, identifying recurring quality issues, establishing pass-or-fail rubrics, and calibrating reviewers against representative examples. Evaluations should extend beyond factual accuracy to include tone, clarity, trust, error recovery, and feedback mechanisms that continuously inform product improvements."
+    },
+    {
+      "url": "https://medium.com/design-ibm/we-have-a-design-system-so-why-do-our-products-still-drift-f4a7d5fe3983?utm_source=tldrdesign",
+      "title": "We Have a Design System. So Why Do Our Products Still Drift?",
+      "summary": "Even mature design systems cannot prevent inconsistencies from accumulating as teams independently interpret patterns, detach components, and make decisions under deadline pressure. IBM addresses this problem through independent design quality reviews that evaluate consistency, accessibility, component usage, and interaction patterns before designs reach development. Making reviews a formal requirement for completion, providing structured feedback with severity ratings, and reporting recurring issues to design system teams help maintain consistency without creating unnecessary bottlenecks."
+    },
+    {
+      "url": "https://tday.com/?utm_source=tldrdesign",
+      "title": "Narrated Product Demos, from One Prompt (Website)",
+      "summary": "Paste one prompt into Claude Code, Cursor, or Codex. Your coding agent records a narrated demo of your app, and tday.com voices, styles, and renders it."
+    },
+    {
+      "url": "https://ad-archive.lovable.app/?utm_source=tldrdesign",
+      "title": "Tech Ad Archive (Website)",
+      "summary": "A curated collection of iconic technology advertisements through history."
+    },
+    {
+      "url": "https://buttons.joshwcomeau.com/?utm_source=tldrdesign",
+      "title": "Tactile SFX for Your UI (Website)",
+      "summary": "A free collection of 50+ professionally-recorded multi-sampled clicks and toggles."
+    },
+    {
+      "url": "https://abduzeedo.com/branding-whisky-exchange-brand-identity-otherway?utm_source=tldrdesign",
+      "title": "Branding: The Whisky Exchange Brand Identity by Otherway",
+      "summary": "Otherway has refreshed The Whisky Exchange's brand identity to bring a more contemporary and approachable perspective to the world of fine spirits. The redesign introduces a refined twin-lion crest referencing the founders' family name, a vibrant purple palette, and layered graphics that evoke a sense of discovery. The visual system extends across digital experiences, packaging, signage, and communications, unifying the retailer's ecosystem while balancing its heritage with a more expressive personality."
+    },
+    {
+      "url": "https://designtokens.substack.com/p/design-tokens-documentation?utm_source=tldrdesign",
+      "title": "Design Tokens Documentation",
+      "summary": "Design token docs go stale because values live in a repo while descriptions sit in a wiki, so documentation should live in the token file itself. Each token should state intent, usage boundary, pairing, lifecycle, and ownership, with short descriptions that lead with usage and name the nearest wrong use. Semantic tokens need descriptions, and deprecated tokens should name their replacement through the string form of $deprecated."
+    },
+    {
+      "url": "https://www.designweek.co.uk/inspiration-or-infringement-byd-the-defender-and-the-lessons-for-product-designers/?utm_source=tldrdesign",
+      "title": "Inspiration or infringement? BYD, the Defender and the lessons for product designers",
+      "summary": "A Dutch court has granted a preliminary EU-wide injunction against BYD's Ti7 SUV over its resemblance to Jaguar Land Rover's Defender, highlighting the legal risks of drawing inspiration from existing products. Registered design protection considers the overall impression a product creates rather than simply counting individual similarities and differences, meaning independently developed designs can still infringe existing rights. Product designers and studios can reduce legal exposure by conducting early intellectual property checks, documenting creative development, and establishing clear contractual terms around design ownership."
+    },
+    {
+      "url": "https://www.inc.com/tim-hilcove/ai-could-be-harming-your-brand-without-you-even-knowing-it/91441190?utm_source=tldrdesign",
+      "title": "AI could be harming your brand without you even knowing it",
+      "summary": "AI-generated logos and visual identities risk undermining brand differentiation when businesses substitute image generation for a strategic design process grounded in competitive research, audience understanding, and market positioning."
+    },
+    {
+      "url": "https://blog.google/innovation-and-ai/technology/ai/dialogues-walter-isaacson/?utm_source=tldrdesign",
+      "title": "Walter Isaacson on Curiosity and Creativity in the AI Age",
+      "summary": "Curiosity and human judgment matter more than ever when information is right in your pocket."
+    },
+    {
+      "url": "https://www.creativeboom.com/inspiration/pay-attention-and-stay-curious-reka-matyas-on-her-charming-little-worlds-filled-with-spotty-dogs-and-polka-dog-cats/?utm_source=tldrdesign",
+      "title": "‘Pay attention and stay curious': Réka Matyas on her charming little worlds filled with spotty dogs and polka-dog cats",
+      "summary": "Budapest-based illustrator and motion designer Réka Mátyás transforms everyday observations into whimsical, colorful worlds filled with playful animal characters, unexpected details, and gentle humor that rewards closer attention."
+    }
+  ]
+}

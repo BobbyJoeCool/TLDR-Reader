@@ -2,7 +2,7 @@
 
 A personal web app for reading, flagging, and saving articles from the [TLDR Newsletter](https://tldr.tech). Built for daily use on both mobile and desktop.
 
-Live at: [https://happy-bush-0f619981e.7.azurestaticapps.net](https://happy-bush-0f619981e.7.azurestaticapps.net)
+Live at [tldr.bobbyjoecool.dev](https://tldr.bobbyjoecool.dev): invite-only, so visitors without an invite see a sign-in page. The screenshots below show what's behind it.
 
 ---
 
@@ -31,8 +31,8 @@ Live at: [https://happy-bush-0f619981e.7.azurestaticapps.net](https://happy-bush
 
 | | |
 |---|---|
-| **Implemented** | This Week / Last Week browsing by day and edition, archive calendar, Reading List (flag), Saved Articles (star), Microsoft sign-in with per-user state in Cosmos DB, and a weekday ingestion pipeline run by GitHub Actions. |
-| **Tested** | Vitest unit tests for the ingestion and backfill scripts and the archive loading, and Playwright E2E tests for This Week, Last Week and the Archive across a year boundary, run against saved fixtures (never the live TLDR site). The rest of the existing code is covered by hand for now ([#1](https://github.com/BobbyJoeCool/TLDR-Reader/issues/1)). |
+| **Implemented** | This Week / Last Week browsing by day and edition, archive calendar, Reading List (flag), Saved Articles (star), invite-only sign-in through Cloudflare Access (Google, an emailed one-time PIN, or a passkey) with per-user state in PostgreSQL, and a weekday ingestion job on a self-hosted server that fills in any missed days on its own. |
+| **Tested** | Vitest unit tests for the server (Access token checks, the user allow-list, every API action against a real Postgres via PGlite), the ingestion and backfill scripts, the Cosmos migration, and the sign-in and archive hooks. Playwright E2E runs the real server and database for This Week, Last Week, the Archive across a year boundary, the Reading List, Saved Articles and the sign-in states, on desktop and phone layouts, against saved fixtures (never the live TLDR site). |
 | **Planned** | Edition and date filters and keyword search for Saved Articles. |
 
 **Content boundary:** the app stores each item's headline and TLDR's short summary, with a link to the original article. It's a personal reader built for my own use and isn't affiliated with TLDR.
@@ -108,14 +108,21 @@ Greyed-out dates have no articles (weekends, gaps in the data, future dates).
 
 | Layer | Technology |
 | --- | --- |
-| Frontend | React + Vite, deployed to Azure Static Web Apps |
-| API | Azure Functions v3 (Node.js) |
-| Database | Azure Cosmos DB (NoSQL) |
-| Auth | Microsoft (Azure AD) via Azure SWA built-in auth |
-| Article data | Static JSON files served from `public/data/archive/` |
-| Ingestion | Node.js + Cheerio scraper (`scripts/jobs/ingestToday.ts`) |
+| Frontend | React + Vite |
+| API and web server | Node.js + Express (`server/`), one process serving the app, the archive and `/api` |
+| Database | PostgreSQL 17 (users, reading lists, saved articles) |
+| Auth | Cloudflare Access (Google, one-time PIN or passkey) in front of the site, plus the app's own user allow-list |
+| Hosting | Docker Compose on a home server, reached through a Cloudflare Tunnel |
+| Article data | Static JSON files in the archive folder, served as-is |
+| Ingestion | Node.js + Cheerio scraper, run by cron on the server |
 
-User state (flagged articles, saved articles) is stored per-user in Cosmos DB. Article content is served as static JSON — no database read required for browsing.
+### How sign-in works
+
+1. Cloudflare Access sits in front of the hostname. Only emails on its allow-list can sign in (with Google, a 6-digit code sent by email, or a passkey); everyone else never reaches the server.
+2. Access attaches a signed token to every request. The server verifies it (signature, expiry, issuer, and the app's audience tag) on every request, because other containers on the server could otherwise reach the app directly.
+3. `/api` also checks the email against the app's `users` table. An invited user becomes active the first time they sign in; anyone not in the table, or disabled, gets a 403 and a "not invited" page.
+
+Admins manage users with `npm run users -- list | invite <email> | disable <email> | enable <email>` inside the app container.
 
 ---
 
@@ -129,7 +136,7 @@ Article content is scraped directly from [tldr.tech](https://tldr.tech) using a 
 2. **Parse** — Cheerio extracts every `<h3>` + following `<p>` pair. Sponsored and hiring items are filtered out.
 3. **Write** — Each edition is written as a JSON file to `public/data/archive/{year}/{date}/` (the year is the date's own year, so Jan 1 goes under the new year).
 4. **Manifests** — The day's `manifest.json` (which tabs React renders) and the year-level `manifest-{year}.json` (which dates the calendar highlights) are both updated. Weeks in the year manifest are kept newest first. The app loads every year's manifest since 2026 and merges them, so a week that spans New Year shows as one week.
-5. **Publish** — All new files are committed and pushed to `main` in a single git commit. Azure Static Web Apps picks up the push automatically.
+5. **Publish** — On the server, nothing: the job writes into the folder the app serves (`INGEST_PUBLISH=none`). Run locally with the default `INGEST_PUBLISH=git`, all new files are committed and pushed in one commit.
 
 A past weekday where every edition is "not published" (a holiday) is recorded in `no-issue-{year}.json` next to the manifests, and that record is committed like any other archive change, so backfill doesn't keep re-checking it. Today is never recorded, because the newsletters may just not be out yet; the next run checks it again.
 
@@ -193,9 +200,13 @@ scripts/
 
 ### Automation
 
-The pipeline runs on weekdays via GitHub Actions ([`.github/workflows/ingest.yml`](.github/workflows/ingest.yml)) at 9:30 AM Central (`America/Chicago`, adjusts for daylight saving). The ingest commit is pushed with `GITHUB_TOKEN`, which doesn't trigger `push` workflows, so the Azure SWA workflow also runs on `workflow_run` and deploys when the ingest succeeds. GitHub emails the repo owner when a run fails.
+On the server, cron runs the backfill every weekday at 9:30 AM Central, looking back 14 days:
 
-To rerun one day from GitHub: **Actions → Daily TLDR ingest → Run workflow**, and enter the date (blank = today, Central time). Rerunning an already-archived date is a no-op. To fill several missing days at once, run `npm run backfill` locally (above).
+```cron
+30 9 * * 1-5 cd ~/apps/tldr-reader && . ./.env && docker compose run --rm backfill --days 14 >> ingest.log 2>&1; curl -fsS -m 10 --retry 3 -o /dev/null "$HC_PING_URL/$?"
+```
+
+On a normal day that fetches just today; after an outage it fills every missed weekday. The job writes straight into the archive folder the app serves (`INGEST_PUBLISH=none`), so new days appear immediately with no deploy. After each run, cron reports the exit code to [Healthchecks.io](https://healthchecks.io), which emails when a run fails or doesn't happen at all.
 
 Exit codes from `ingestToday.ts`:
 
@@ -209,29 +220,59 @@ Exit codes from `ingestToday.ts`:
 
 ## Local Development
 
-You need [Azure Functions Core Tools](https://learn.microsoft.com/azure/azure-functions/functions-run-local) installed.
+No Cloudflare account or database server needed: locally the server uses dev sign-in (`AUTH_MODE=dev`, everyone is `dev@local.test`) and an in-process Postgres (PGlite).
 
-**Terminal 1 — API:**
-
-```bash
-cd api
-func start
-```
-
-**Terminal 2 — Frontend:**
+**Terminal 1, API:**
 
 ```bash
-npm run dev
+npm run server:dev        # http://localhost:3000, data in memory (set PGLITE_DIR=.pglite to keep it)
 ```
 
-The Vite dev server proxies `/api` requests to the Functions process on `localhost:7071`. The `LOCAL_DEV=true` flag in `api/local.settings.json` bypasses Azure AD auth and uses a fake dev user.
+**Terminal 2, frontend with hot reload:**
+
+```bash
+npm run dev               # http://localhost:5173, proxies /api to :3000
+```
+
+**Or the whole stack in Docker** (real Postgres, production build):
+
+```bash
+docker compose -f compose.local.yaml up --build    # http://localhost:3000
+docker compose -f compose.local.yaml down -v       # stop and delete the local database
+```
+
+The server refuses to start with `AUTH_MODE=dev` when `NODE_ENV=production`, so the dev sign-in can't ship.
+
+### Server settings
+
+| Variable | Needed | Meaning |
+|---|---|---|
+| `AUTH_MODE` | | `access` (default) or `dev` |
+| `CF_ACCESS_TEAM_DOMAIN` | access mode | `https://<team>.cloudflareaccess.com` |
+| `CF_ACCESS_AUD` | access mode | The Access application's audience (AUD) tag |
+| `DATABASE_URL` | production | Postgres connection URL (dev falls back to PGlite) |
+| `ADMIN_EMAIL` | | Made an active admin on every start |
+| `ARCHIVE_DIR` | | Archive folder (default `public/data/archive`) |
+| `PORT` | | Default 3000 |
+
+### Deploying
+
+`compose.yaml` is the server's compose file (app, Postgres, and the `ingest`/`backfill` jobs). Build the image for the server's CPU and copy it over:
+
+```bash
+docker buildx build --platform linux/amd64 -t tldr-reader:latest --load .
+docker save tldr-reader:latest | ssh <server> docker load
+ssh <server> 'cd ~/apps/tldr-reader && docker compose up -d'
+```
+
+The server applies database migrations itself on start.
 
 **Tests:**
 
 ```bash
 npm test               # Vitest unit tests
 npx playwright install chromium   # once, before the first E2E run
-npm run test:e2e       # Playwright E2E (starts Vite itself; uses tests/fixtures, never tldr.tech)
+npm run test:e2e       # Playwright E2E (builds the app and starts the server itself; uses tests/fixtures, never tldr.tech)
 ```
 
 **Build for production:**

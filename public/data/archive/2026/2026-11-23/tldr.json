@@ -1,0 +1,88 @@
+{
+  "name": "TLDR",
+  "date": "2026-11-23",
+  "articleCount": 16,
+  "source": "TLDR",
+  "articles": [
+    {
+      "url": "https://electrek.co/2026/11/21/tesla-fsd-v15-rollout-25x-safety-reality-view/?utm_source=tldrnewsletter",
+      "title": "Tesla launches FSD v15, targets its biggest weaknesses, from signs to potholes",
+      "summary": "The release notes for Tesla's Full Self-Driving v15 read like a list of the feature's biggest current weaknesses. The update includes improvements to sign detection, potholes, and speed handling in school zones. It also adds an impressive-looking live visualization. FSD can now slow down for speed cameras. The update is currently being rolled out."
+    },
+    {
+      "url": "https://www.wsj.com/tech/ai/anthropic-mathematician-says-claude-has-solved-the-most-famous-problem-in-math-9361920b?st=F4ennL&reflink=desktopwebshare_permalink&utm_source=tldrnewsletter",
+      "title": "Anthropic Mathematician Says AI Has Solved the Most Famous Problem in Math",
+      "summary": "An Anthropic researcher claims he worked with AI to discover a proof of the Riemann Hypothesis. The conjecture in number theory predicts how primes are distributed. Mathematicians have been trying to crack it for 167 years, without success. The researcher's proof passed verification with proof-checking software."
+    },
+    {
+      "url": "https://new.life.com/stories-details/neuralink-noland-arbaugh-cover-story?utm_source=tldrnewsletter",
+      "title": "The Merge",
+      "summary": "Neuralink has increased the rate of surgeries and extended its clinical trials to Canada and the UK. The first participants in the company's studies now hold video chats with new participants to coach them on how to adjust to the technology. The terms of their trials don't include the option for upgrades. Unless Neuralink comes up with a commercial device, they will have to return to their pre-cyborg lives."
+    },
+    {
+      "url": "https://combine-lab.github.io/blog/2026/11/22/ai-bio-data.html?utm_source=tldrnewsletter",
+      "title": "AI x Bio is not _just_ a data problem",
+      "summary": "How far AI gets in biology will depend largely on how much data we have. It will also depend on what is measured and the quality of that data. An abundance of systematically incomplete measurements is unlikely to lead to a comprehensive understanding of many of the complex systems that occur in biology. AI will likely become a powerful tool that will contribute to the study of biology, but there is still no clear path to documenting a comprehensive account of how a whole cell or tissue works."
+    },
+    {
+      "url": "https://ankitg.me/blog/vibecoding-inference-chip/?utm_source=tldrnewsletter",
+      "title": "Vibecoding an inference chip",
+      "summary": "AI allows developers to work in entirely new domains by giving them access to new programming languages and paradigms. This developer vibe-coded an FPGA into running an LLM. The article details the experience. The experiment shows what is now possible with a large token budget and interesting problems to point them at."
+    },
+    {
+      "url": "https://danni763618.typeform.com/to/H1tYViME?utm_source=tldrnewsletter",
+      "title": "Become a founding member of TLDR's AI community (2 minute form)",
+      "summary": "TLDR is launching a curated community for AI builders to discuss major news and launches. The best links and comments will be featured in TLDR AI. Apply here to join."
+    },
+    {
+      "url": "https://www.nikolasgoebel.com/2026/11/22/informal-verification.html?utm_source=tldrnewsletter",
+      "title": "Informal Verification",
+      "summary": "Verification is an exercise in building trust. A formal approach may be sufficient, but not necessary. This post explores the use of System One models as informal proof checkers. Informal methods can play a complementary role in establishing trust in agentic software engineering flows."
+    },
+    {
+      "url": "https://community.tldr.tech/t/weekly-what-s-your-unpopular-opinion-about-ai?utm_source=tldrnewsletter",
+      "title": "What's your unpopular opinion about AI? (TLDR Community)",
+      "summary": "Personality and writing style matter more than benchmarks, AI will make TypeScript lose relevance, AI doesn't create a special kind of cognitive debt. What's your unpopular opinion? →"
+    },
+    {
+      "url": "https://blog.karthiktadepalli.com/p/asi-2027?utm_source=tldrnewsletter",
+      "title": "I don't expect superintelligence in 2027",
+      "summary": "The industry seems to have a preference towards believing in extremely short timelines. We are probably about 60% of the way towards superintelligence relative to where we were in 2022. Superintelligence will likely arrive in 2029 rather than in 2027. While this seems like a tiny difference, it changes what the industry should prioritize. The current push towards deprioritizing 'long-timeline' work is not a good idea."
+    },
+    {
+      "url": "https://www.wsj.com/tech/li-ming-megaspeed-nvidia-chips-china-6260d836?st=15h1mX&amp;reflink=desktopwebshare_permalink&amp;utm_source=tldrnewsletter",
+      "title": "The Alice Huang Associate Accused of Funneling Nvidia Chips to China",
+      "summary": "Li Ming, a 52-year-old Chinese national, was reportedly a central operator of a web of companies that smuggled restricted Nvidia AI chips to China. The web included Megaspeed, a Singapore-based company led by Alice Huang, with whom Jensen Huang had an affair. Li is currently out on bail in Singapore, living in a luxury villa down the street from the Chinese embassy. Li was charged with fraud in February 2025 in a case tied to the alleged transshipment of Nvidia chips. His criminal case is ongoing."
+    },
+    {
+      "url": "https://lethain.com/passing-100-prs-in-a-week/?utm_source=tldrnewsletter",
+      "title": "Shipping 100+ PRs to production in a week",
+      "summary": "While many of the merged PRs are simple, the increase in production is a sign of how the fundamentals of software development have changed."
+    },
+    {
+      "url": "https://manassaloi.com/2026/11/21/why-china-won-ai-video.html?utm_source=tldrnewsletter",
+      "title": "Why China Won AI Video",
+      "summary": "More than 95% of new micro dramas released in China are now made with AI."
+    },
+    {
+      "url": "https://arstechnica.com/security/2026/11/a-leaky-ai-supply-chain-is-exposing-secret-user-data-at-an-alarming-rate/?utm_source=tldrnewsletter",
+      "title": "Researchers plant 2m canaries into the AI supply chain. A privacy disaster surfaced",
+      "summary": "The researchers discovered an ecosystem that leaked highly sensitive data like a sieve."
+    },
+    {
+      "url": "https://tufalabs.ai/research/tufazip/?utm_source=tldrnewsletter",
+      "title": "tufazip: Learning to Compress a Billion Bytes of Wikipedia",
+      "summary": "This researcher compressed one billion bytes of Wikipedia into 105,388,353 bytes, including the offline-trained weights and decoder, using a 12-layer, 163M-parameter Transformer initialized from a 34M-parameter offline model quantized to 4.33 MB."
+    },
+    {
+      "url": "https://danielmiessler.com/blog/autonomous-media-2027?utm_source=tldrnewsletter",
+      "title": "Autonomous Media in 2027?",
+      "summary": "AI voices and AI video are getting good, and this will have serious impacts on media."
+    },
+    {
+      "url": "https://www.bloomberg.com/news/articles/2026-11-20/microsoft-to-pay-top-cloud-workers-more-crack-down-on-others?srnd=phx-technology&amp;utm_source=tldrnewsletter",
+      "title": "Microsoft to Pay Top Cloud Workers More, Crack Down on Others",
+      "summary": "Employees who receive top marks will get additional stock awards, while workers with lower results will have formal meetings with their managers."
+    }
+  ]
+}

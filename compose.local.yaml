@@ -1,0 +1,36 @@
+# Run the whole stack on a laptop, with dev sign-in instead of Cloudflare Access:
+#   docker compose -f compose.local.yaml up --build
+#   open http://localhost:3000
+#   docker compose -f compose.local.yaml down -v    # stop and throw away the database
+#
+# Uses the repo's own archive (read-only). Never use this file on the server.
+
+name: tldr-reader-local
+
+services:
+  app:
+    build: .
+    image: tldr-reader:local
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: development
+      AUTH_MODE: dev
+      DEV_USER_EMAIL: dev@local.test
+      ADMIN_EMAIL: dev@local.test
+      DATABASE_URL: postgres://postgres:local-only@db:5432/postgres
+      ARCHIVE_DIR: /data/archive
+    volumes:
+      - ./public/data/archive:/data/archive:ro
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_PASSWORD: local-only
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      retries: 10

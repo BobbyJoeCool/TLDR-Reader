@@ -1,0 +1,98 @@
+{
+  "name": "TLDR Founders",
+  "date": "2026-11-23",
+  "articleCount": 18,
+  "source": "TLDR",
+  "articles": [
+    {
+      "url": "https://x.com/ernietedeschi/status/2123852064027471901?utm_source=tldrfounders",
+      "title": "The agentic story on the eve of the 2026 holiday season",
+      "summary": "Agentic payments continue to grow fast. Airfare and retail are currently the dominant spend categories. More than half of consumers who make one agentic purchase come back to make at least a second, typically in the same spending category."
+    },
+    {
+      "url": "https://review.firstround.com/young-ai-founders/?utm_source=tldrfounders",
+      "title": "Always on: What it's like being a twenty-something founder in the age of AI",
+      "summary": "Young AI startups often try to win over big enterprise buyers through sheer speed. First Round interviewed young leaders behind Gumloop and Reducto about running companies in this wave. A buyer asked Gumloop for new features at 10 AM and got a walkthrough of them live by 5 PM, which Gumloop says changed how the buyer saw the team even though the features went unused. Enterprise deals still brought growing pains, with Reducto mishandling early procurement and Gumloop eventually hiring experienced enterprise sellers. The leaders also separate their own hours from what they ask of staff."
+    },
+    {
+      "url": "https://www.lukew.com/ff/2173/crazy-agent-scale-companies-all-in-on-ai?utm_source=tldrfounders",
+      "title": "Crazy Agent Scale: Companies All-in on AI",
+      "summary": "Experts demonstrated what pushing agents to their limits looks like today at the Crazy Agent Scale event at Sutter Hill Ventures. Clement Pang, co-founder of Wavefront, shared lessons from building an open-source system for large-scale agent orchestration. David Cramer, co-founder of Sentry, discussed using one agent for the whole company. Shawn Wang, an AI engineer, discussed tiny teams and internal tools. Quinn Slack, CEO of Amp and Co-founder of Sourcegraph, shared how to use agents to scale. John Hayes talked about running a software factory in production."
+    },
+    {
+      "url": "https://www.growthunhinged.com/p/pass-through-pricing-for-ai?utm_source=tldrfounders",
+      "title": "A transparent pricing model for AI",
+      "summary": "AI software companies keep redoing their pricing because model costs have plunged and customers are moving to cheaper open models. The automation startup Gumloop switched to passing token and compute costs through to customers plus an 8% orchestration fee, with a separate enterprise platform fee. Gumloop reports that its Pro trial conversion rate rose 42% after the switch, while open-weight models grew from nothing to a real share of usage. Existing contracts stay in place until renewal, and Gumloop gives up pricing control since token revenue now moves with outside model prices."
+    },
+    {
+      "url": "https://x.com/hwchase17/status/2124181216719151585?utm_source=tldrfounders",
+      "title": "How to build a knowledge factory",
+      "summary": "Making AI work for a company requires better knowledge, not just more context. Agents need knowledge of how the company works, what standards for operating it has in place, and where data is stored and how it's accessed. This knowledge is often tacit, implicit, and scattered. Companies need to collect, curate, and maintain a representation of that knowledge to pass to agents."
+    },
+    {
+      "url": "https://fullfunnel.substack.com/p/expansion-and-upsell-playbooks?utm_source=tldrfounders",
+      "title": "Expansion ABM playbook",
+      "summary": "Selling into other divisions of an existing customer is often easier than winning a cold account. A marketing firm ran an expansion pilot for TestRail that reportedly built $2.4 million in qualified sales pipeline over six months. The playbook starts with customer champions who help build private case studies under NDA and co-host educational events. Marketing owns the content while sales reps map each unit's buyers. Reps use webinar responses and content-hub activity to choose follow-up."
+    },
+    {
+      "url": "https://stripe.com/blog/give-your-agents-controlled-access-to-analyze-your-data-and-move-funds?utm_source=tldrfounders",
+      "title": "Give your agents controlled access to analyze your data and move funds",
+      "summary": "Stripe enables businesses to give agents both read and write access to financial data through Stripe Treasury, allowing them to automate financial tasks such as transferring funds, converting currencies, and preparing vendor payments."
+    },
+    {
+      "url": "https://aws.amazon.com/blogs/machine-learning/new-in-aws-quick-more-capable-flows-an-updated-web-experience-and-agents-that-work-together/?utm_source=tldrfounders",
+      "title": "New in AWS Quick: More capable flows, an updated web experience, and agents that work together (Tool)",
+      "summary": "Amazon's AI workspace, AWS Quick, added Meta ads and Amplitude connectors and now turns chat prompts into workflows that keep running after you close the tab. Several agents can also combine their work into one answer, in every region where Quick runs."
+    },
+    {
+      "url": "https://vercel.com/changelog/vercel-functions-now-support-request-bodies-up-to-20mib?utm_source=tldrfounders",
+      "title": "Vercel Functions now support request bodies up to 20MiB (Tool)",
+      "summary": "Vercel Functions in public beta now accept request bodies up to 20 MiB, while Edge functions keep the 4.5MB cap. Opting in requires 4GB performance memory and an environment variable, and Routing Middleware then loses access to request bodies."
+    },
+    {
+      "url": "https://danni763618.typeform.com/to/H1tYViME?utm_source=tldrfounders",
+      "title": "Become a founding member of TLDR's AI community (2 minute form)",
+      "summary": "TLDR is launching a curated community for AI builders to discuss major news and launches. The best links and comments will be featured in TLDR AI. Apply here to join."
+    },
+    {
+      "url": "https://community.tldr.tech/t/what-ai-tool-do-you-think-is-underrated?utm_source=tldrfounders",
+      "title": "What AI tool do you think is underrated? (TLDR Community)",
+      "summary": "Decision models, lightweight classifiers on top of embeddings, Codex for Claude Code. What do you think is underrated? →"
+    },
+    {
+      "url": "https://taimur.me/blog-posts/causal-from-idea-to-acquisition?utm_source=tldrfounders",
+      "title": "Causal: From Idea to Acquisition — Reflections on our B2B SaaS Journey",
+      "summary": "Causal launched in 2019 and was acquired in 2024. It did not achieve a huge outcome by VC standards, but it was still a financial success. The team started with an idea for a cool product and then tried to build a business around it. This post tells the story of the startup, the lessons it learned, and why the founders' original plan is not advisable for other startups."
+    },
+    {
+      "url": "https://lincolnquirk.substack.com/p/7-takes-for-builders-in-2027?utm_source=tldrfounders",
+      "title": "7 Takes for Builders in 2027",
+      "summary": "Software interfaces are getting much cheaper to build now that tools like Claude Code are part of daily work. Private data and useful APIs grow more valuable since anyone can now build interfaces cheaply. Sendwave built early trust by letting customers try a $1 transfer. AI support tools also need to hand off to a real person with the full conversation passed along."
+    },
+    {
+      "url": "https://nelsonisibor.com/claude-recommends-software-mid-task?utm_source=tldrfounders",
+      "title": "Claude now recommends software mid-task. That's a new search channel",
+      "summary": "People now use AI assistants like Claude to dig into business data during everyday work."
+    },
+    {
+      "url": "https://www.saastr.com/with-agents-were-all-going-to-have-to-work-weekends-theyll-want-to-you-may-need-to/?utm_source=tldrfounders",
+      "title": "With Agents, We're All Going to Have to Work Weekends. They'll Want To. You May Need To.",
+      "summary": "AI agents work nonstop, prompting professionals to engage over weekends for approvals and task management."
+    },
+    {
+      "url": "https://justinjackson.ca/win-the-day?utm_source=tldrfounders",
+      "title": "Win the day",
+      "summary": "To succeed amid uncertainty, focus on being \"too good to ignore\" and \"winning the day.\""
+    },
+    {
+      "url": "https://operatorsnotebook.beehiiv.com/p/18-counter-intuitive-lessons-for-scaling-consumer-apps?utm_source=tldrfounders",
+      "title": "18 counter-intuitive lessons for scaling consumer apps",
+      "summary": "Consumer app teams often chase the loudest requests from their users."
+    },
+    {
+      "url": "https://www.thedeepview.com/articles/why-bolting-on-ai-won-t-save-saas-companies?utm_source=tldrfounders",
+      "title": "Why bolting on AI won't save SaaS companies",
+      "summary": "SaaS companies must reinvent business models and operations, not just integrate AI features."
+    }
+  ]
+}

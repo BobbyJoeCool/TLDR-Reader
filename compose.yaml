@@ -1,0 +1,74 @@
+# Reference compose file for the server (~/apps/tldr-reader/compose.yaml).
+# No secrets here: they live in .env next to it on the server:
+#   POSTGRES_PASSWORD, CF_ACCESS_TEAM_DOMAIN, CF_ACCESS_AUD, ADMIN_EMAIL, HC_PING_URL
+#
+#   docker compose up -d                          # app + db
+#   docker compose run --rm backfill --dry-run    # list missing days
+#   docker compose run --rm backfill --days 14    # what the daily cron runs
+#   docker compose run --rm ingest 2026-12-03     # one specific day
+#   docker compose exec app npm run users -- list
+
+services:
+  app:
+    image: tldr-reader:latest
+    restart: unless-stopped
+    networks: [default, web]
+    environment:
+      NODE_ENV: production
+      AUTH_MODE: access
+      PORT: "3000"
+      DATABASE_URL: postgres://postgres:${POSTGRES_PASSWORD}@db:5432/postgres
+      CF_ACCESS_TEAM_DOMAIN: ${CF_ACCESS_TEAM_DOMAIN}
+      CF_ACCESS_AUD: ${CF_ACCESS_AUD}
+      ADMIN_EMAIL: ${ADMIN_EMAIL}
+      ARCHIVE_DIR: /data/archive
+    volumes:
+      - ./data/archive:/data/archive:ro
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # One date (default today). Not started by `up`; run on demand.
+  ingest:
+    image: tldr-reader:latest
+    profiles: [jobs]
+    entrypoint: ["node_modules/.bin/tsx", "scripts/jobs/ingestToday.ts"]
+    environment:
+      ARCHIVE_DIR: /data/archive
+      INGEST_PUBLISH: none
+      TZ: America/Chicago
+    volumes:
+      - ./data/archive:/data/archive
+
+  # Find and fill missing weekdays. The daily cron runs it with --days 14.
+  backfill:
+    image: tldr-reader:latest
+    profiles: [jobs]
+    entrypoint: ["node_modules/.bin/tsx", "scripts/jobs/backfill.ts"]
+    environment:
+      ARCHIVE_DIR: /data/archive
+      INGEST_PUBLISH: none
+      TZ: America/Chicago
+    volumes:
+      - ./data/archive:/data/archive
+
+  db:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:5433:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      retries: 5
+
+networks:
+  web:
+    external: true
+
+volumes:
+  pgdata:

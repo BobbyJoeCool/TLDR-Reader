@@ -1,9 +1,6 @@
-import { test, expect } from "@playwright/test";
-import { serveFixtureArchive, fakeUserApi, setToday, goTo } from "./helpers";
+import { test, expect, setToday, goTo } from "./helpers";
 
 test.beforeEach(async ({ page }) => {
-  await serveFixtureArchive(page);
-  await fakeUserApi(page);
   await setToday(page, "2027-01-05");
   await page.goto("/");
   await goTo(page, "Archive");

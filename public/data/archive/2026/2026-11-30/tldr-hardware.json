@@ -1,0 +1,68 @@
+{
+  "name": "TLDR Hardware",
+  "date": "2026-11-30",
+  "articleCount": 12,
+  "source": "TLDR",
+  "articles": [
+    {
+      "url": "https://www.bbc.com/news/articles/cm15ekqvlezeo?utm_source=tldrhardware",
+      "title": "OpenAI countersues Apple, alleging it took device plans through a rehired ex-employee and pressured suppliers away from OpenAI hardware",
+      "summary": "OpenAI says a former employee sent over 100 confidential files on an unreleased device to personal accounts, then presented its hardware plans to senior Apple staff. It also accuses Apple of discouraging suppliers from working on OpenAI devices. The filing answers Apple's July suit against OpenAI, io Products, and two ex-Apple employees, which Apple says is about deliberate theft."
+    },
+    {
+      "url": "https://techcrunch.com/2026/11/26/nvidia-hits-pause-on-chip-shipments-to-southeast-asia/?utm_source=tldrhardware",
+      "title": "Nvidia tells Dell and Super Micro to pause server shipments to Malaysia, Singapore, Thailand, and Indonesia",
+      "summary": "The pause has no end date and lasts while Nvidia checks whether regional partners meet US export rules. Chinese firms had been renting Nvidia chips remotely from data centers in those countries, a loophole Commerce closed with a November 19 license rule. The Institute for Progress estimates such remote data centers supply about 24% of China's AI computing power."
+    },
+    {
+      "url": "https://www.trendforce.com/news/2026/11/27/news-kioxia-nvidia-begin-1-1-pb-ssd-based-gpu-memory-expansion-tests-to-address-hbm-capacity-limits?utm_source=tldrhardware",
+      "title": "Kioxia and Nvidia test 144 SSDs as extended GPU memory in a GB200 NVL72 rack, about 1.1 PB of flash behind the HBM",
+      "summary": "Nvidia's SCADA software lets the GPUs read the 7.68 TB XD8 drives (eight per node, about 60 TB each) in 512-byte units, enough for 2 trillion vectors. That is roughly 80 times the rack's 13.4 TB of HBM3E in capacity, but flash adds capacity, not bandwidth, and no latency or throughput figures were released."
+    },
+    {
+      "url": "https://www.washingtonpost.com/national-security/2026/11/28/iran-used-elon-musks-starlink-internet-satellite-system-attack-us/?utm_source=tldrhardware",
+      "title": "SpaceX denies report that Iran used Starlink for command and control and drone guidance against US forces",
+      "summary": "Starshield is the military version of Starlink, built on the same satellite bus and laser inter-satellite links but adding high-assurance encryption for classified payloads and dedicated terminals. The Washington Post, citing four sources and a classified CENTCOM report, says Iranian forces ran command and control and drone operations over Starlink, and US one-way drones flew on Starshield under a cheaper ground-operations plan. SpaceX calls the report \"patently false.\""
+    },
+    {
+      "url": "https://phys.org/news/2026-11-qubit-lifetime-error-syndrome.html?utm_source=tldrhardware",
+      "title": "Two experiments extend a logical qubit's lifetime past break-even without measuring error syndromes",
+      "summary": "Teams at Tsinghua University and the International Quantum Academy used microwave drives and engineered dissipation, with helper qubits carrying error information away from the protected state, so no real-time feedback is needed. Their logical qubits outlasted the best physical qubit in the same device by about 4% and 18%."
+    },
+    {
+      "url": "https://techxplore.com/news/2026-11-ai-robot-dog-solo-hike.html?utm_source=tldrhardware",
+      "title": "ETH Zurich and Apple's ROAM system lets the ANYmal D robot dog hike a 10 km Alpine trail",
+      "summary": "Researchers at ETH Zurich and Apple have taught a four-legged robot to hike a mountain trail largely on its own. The system, called ROAM, uses a vision-language model that scores camera images for terrain danger every ten seconds. Its output feeds two reinforcement-learned controllers trained in simulation, one that picks the path and one that drives the legs. On a 10 km hike near Zermatt that started above 3,000 meters, ANYmal D needed two major safety interventions, and a second hike reached 97.5% autonomy."
+    },
+    {
+      "url": "https://www.cnbc.com/2026/11/26/semiconductor-chips-are-the-new-oil-heres-why.html?utm_source=tldrhardware",
+      "title": "Chips overtook oil and gas as the world's top export by value, $1.61 trillion versus $1.53 trillion in Q1 2026",
+      "summary": "The AI boom has pushed semiconductors past oil and gas in global export value for the first time, according to a Deutsche Bank analysis of International Trade Centre data. The gap widened in the second quarter, to $1.60 trillion for chips versus $1.47 trillion for oil and gas, helped by Strait of Hormuz disruptions after the Iran war. Deutsche Bank's Jim Reid says the world may increasingly need to think about a \"chip dollar\" in place of the petrodollar."
+    },
+    {
+      "url": "https://tech.yahoo.com/ai/articles/ai-data-centers-moving-downtown-125000821.htm?utm_source=tldrhardware",
+      "title": "AI data centers move into downtown towers, trading cheap land for harder cooling and grid strain",
+      "summary": "Proposals include San Jose, downtown Los Angeles, and a 99-year-old Chicago tower, while a 20-story Kansas City plan was rejected. Heat rising to upper floors makes cooling harder, existing floors need heavy retrofits, and power demand strains the grid. Vertical data centers already run in Singapore, Hong Kong, Tokyo, and Taipei."
+    },
+    {
+      "url": "https://tribune.com.pk/story/2642962/samsung-electronics-gears-up-for-debut-of-its-first-humanoid-robot?utm_source=tldrhardware",
+      "title": "Samsung shows its first humanoid prototype to its board, with a CES 2027 reveal planned",
+      "summary": "The prototype focuses on full-body control and hand manipulation."
+    },
+    {
+      "url": "https://cyberscoop.com/cryptography-incident-review-group-ai-encryption-rumors/?utm_source=tldrhardware",
+      "title": "Cryptographers form a 21-member review group as unconfirmed rumors of an AI-found factoring method circulate",
+      "summary": "The rumors center on a polynomial-time factoring method that would recover RSA private keys mathematically instead of through quantum hardware."
+    },
+    {
+      "url": "https://www.digitimes.com/news/a20261127PD213/china-semiconductors-capacity-expansion-component-equipment-smic.html?utm_source=tldrhardware",
+      "title": "SMIC says chip equipment lead times have stretched to 16 to 24 months",
+      "summary": "China's foundries keep adding capacity, but the global equipment supply chain remains tight."
+    },
+    {
+      "url": "https://www.sciencedaily.com/releases/2026/11/261126063333.htm?utm_source=tldrhardware",
+      "title": "Harvard's thin-film lithium niobate chip generates ultraviolet light from red light on-chip",
+      "summary": "Inside the chip, two red photons merge into one higher-energy UV photon."
+    }
+  ]
+}
