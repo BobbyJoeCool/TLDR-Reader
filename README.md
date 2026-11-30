@@ -261,8 +261,8 @@ The server refuses to start with `AUTH_MODE=dev` when `NODE_ENV=production`, so 
 
 ```bash
 docker buildx build --platform linux/amd64 -t tldr-reader:latest --load .
-docker save tldr-reader:latest | ssh <server> docker load
-ssh <server> 'cd ~/apps/tldr-reader && docker compose up -d'
+docker save tldr-reader:latest | ssh voyager docker load
+ssh voyager 'cd ~/apps/tldr-reader && docker compose up -d'
 ```
 
 The server applies database migrations itself on start.
@@ -285,7 +285,7 @@ npm run build
 
 ## Server Commands
 
-Everyday operations on the home server, run in `~/apps/tldr-reader`:
+Everyday operations on the home server (Voyager, `ssh voyager`), run in `~/apps/tldr-reader`:
 
 | Task | Command |
 |---|---|
