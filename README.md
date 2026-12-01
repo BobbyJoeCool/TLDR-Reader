@@ -260,15 +260,24 @@ The server refuses to start with `AUTH_MODE=dev` when `NODE_ENV=production`, so 
 
 ### Deploying
 
-`compose.yaml` is the server's compose file (app, Postgres, and the `ingest`/`backfill` jobs). Build the image for the server's CPU and copy it over:
+`compose.yaml` is the server's compose file (app, Postgres, and the `ingest`/`backfill` jobs). Every push to `main` builds the image on GitHub Actions (`.github/workflows/docker-image.yml`) and publishes it as `ghcr.io/bobbyjoecool/tldr-reader`, tagged `latest` and `sha-<commit>`. Once the workflow run is green, ship it from the server:
 
 ```bash
-docker buildx build --platform linux/amd64 -t tldr-reader:latest --load .
-docker save tldr-reader:latest | ssh voyager docker load
-ssh voyager 'cd ~/apps/tldr-reader && docker compose up -d'
+ssh voyager
+cd ~/apps/tldr-reader && docker compose pull && docker compose up -d && docker image prune -f
 ```
 
-The server applies database migrations itself on start.
+The server applies database migrations itself on start. Nothing deploys automatically: the server only changes when that command runs.
+
+**Roll back:** change `:latest` in `compose.yaml` on the server to an older `:sha-<commit>` tag (listed under the repo's Packages), then `docker compose up -d`.
+
+**Build by hand** (no GitHub, e.g. testing an unpushed branch on the server):
+
+```bash
+docker buildx build --platform linux/amd64 -t ghcr.io/bobbyjoecool/tldr-reader:latest --load .
+docker save ghcr.io/bobbyjoecool/tldr-reader:latest | ssh voyager docker load
+ssh voyager 'cd ~/apps/tldr-reader && docker compose up -d'
+```
 
 **Tests:**
 
@@ -301,4 +310,4 @@ Everyday operations on the home server (Voyager, `ssh voyager`), run in `~/apps/
 | Re-check a day wrongly marked "no issue" | `docker compose run --rm backfill --recheck 2026-12-24` |
 | List users | `docker compose exec app npm run users -- list` |
 | Invite, disable or re-enable someone | `docker compose exec app npm run users -- invite friend@example.com` (or `disable` / `enable`) |
-| Ship a new version | Build and load the image from a dev machine ([Deploying](#deploying)), then `docker compose up -d` here. Migrations run on start. |
+| Ship a new version | `docker compose pull && docker compose up -d && docker image prune -f` once the GitHub image build is green ([Deploying](#deploying)). Migrations run on start. |

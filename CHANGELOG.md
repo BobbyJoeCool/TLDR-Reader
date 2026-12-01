@@ -24,6 +24,7 @@ Moves TLDR Reader from Azure to a self-hosted server and makes it invite-only.
 - **Clear messages** when an account isn't invited or has been turned off, when a session has ended, and when the server can't be reached.
 - **Self-healing daily ingest**: the server's cron job backfills the last 14 days, so missed days fill themselves in, and reports each run to Healthchecks.io.
 - **Docker image and compose files** for the server, and a compose file for running the whole stack locally.
+- **Image builds on GitHub**: every push to `main` publishes the server image to `ghcr.io/bobbyjoecool/tldr-reader`, so shipping is `docker compose pull && docker compose up -d` on the server instead of building and copying from a Mac.
 - **One-time migration scripts** from Cosmos DB to PostgreSQL.
 - **App icon and home-screen support**: a "TL;DR" logo, a web app manifest, and the iPhone tags, so Add to Home Screen gives a "TLDR" icon that opens full screen. `node scripts/make-icons.mjs` regenerates the icons.
 
