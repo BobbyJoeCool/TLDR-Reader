@@ -36,6 +36,7 @@ Moves TLDR Reader from Azure to a self-hosted server and makes it invite-only.
 ### Fixed
 
 - **Archive commits only go to `main`**: `npm run backfill` and `npm run ingest` now refuse to start, before fetching anything, when git publishing is on and the checkout isn't on `main`. Before, they committed and pushed the archive to whatever branch was checked out, so the site never got those days. Dry runs and `INGEST_PUBLISH=none` (the server's setting) work on any branch.
+- **Home-screen app layout on iPhone**: the title and the TLDR Reader bar no longer sit under the status bar, and the bottom nav reaches the bottom of the screen instead of floating above an empty strip.
 
 ### Removed
 
