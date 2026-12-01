@@ -82,6 +82,15 @@ html, body, #root {
   overflow: hidden;
 }
 
+/* iOS home-screen app: 100% stops a status bar's height short of the screen
+   bottom (#24); the large viewport unit is the full screen there. */
+@media (display-mode: standalone) {
+  html, body, #root {
+    height: 100vh;
+    height: 100lvh;
+  }
+}
+
 /* Edition color data attributes */
 [data-edition="TLDR"]             { --edition-color: var(--c-tldr); }
 [data-edition="TLDR AI"]          { --edition-color: var(--c-ai); }
